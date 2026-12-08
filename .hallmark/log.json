@@ -1,0 +1,27 @@
+[
+ {
+  "shape": "Narrative Workflow",
+  "theme": "coral",
+  "axes": "light/grotesk-sans/warm",
+  "hero": "Settled",
+  "nav": "floating pill",
+  "footer": "mast",
+  "imagery": "the product built in hero and workflow slots",
+  "photos": [],
+  "entry": "index.html",
+  "fingerprint": "Left-aligned|Two-column asymmetric|Hairline|Solid|Tightly cropped to the grid|None",
+  "sections": [
+   "hero",
+   "rows",
+   "pinned",
+   "board-table",
+   "form-code",
+   "footer"
+  ],
+  "signature": "Before/After WhatsApp turn stamped Booked on cotton stock",
+  "waived": [],
+  "prompt": "LeadPilot CRM landing page",
+  "date": "2026-12-08",
+  "mode": "build"
+ }
+]
