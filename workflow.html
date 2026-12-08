@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>workflow: leadpilot crm message lifecycle and guardrails</title>
+  <meta name="description" content="Trace a WhatsApp message through WAHA ingestion, AI agent reasoning, safety guardrails, and pipeline follow-ups in LeadPilot CRM.">
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Geist:wght@400;500&family=Geist+Mono:wght@400&display=swap">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body id="top">
+  <a class="skip" href="#main">skip to content</a>
+
+  <header class="site-header">
+    <div class="container masthead">
+      <nav class="nav-links" aria-label="Primary">
+        <a href="./index.html">overview</a>
+        <a href="./workflow.html" aria-current="page">workflow</a>
+        <a href="./architecture.html">architecture</a>
+        <a href="./deploy.html">deploy</a>
+      </nav>
+      <a class="brand" href="./index.html" aria-label="LeadPilot CRM home">leadpilot crm</a>
+      <div class="masthead__actions">
+        <a class="btn btn--secondary" href="./deploy.html">start trial</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero--corridor hero--subpage" aria-labelledby="wf-hero-title">
+      <div class="container corridor">
+        <h1 id="wf-hero-title">one message, four <span class="verb">logged</span> stages.</h1>
+        <p class="lead">Trace a WhatsApp inquiry from WAHA webhook to saved crm_leads deal.</p>
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="#stages">inspect stages</a>
+          <a class="btn btn--secondary" href="./architecture.html">view services</a>
+        </div>
+        <p class="hero__meta">hmac webhook, event_log queue, pgvector rag, app guardrails</p>
+      </div>
+    </section>
+
+    <section class="section section--alt" id="stages" aria-labelledby="stages-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="stages-title">from waha webhook to closed deal</h2>
+          <p class="lead">Select a stage to inspect the tables, workers, and safety checks involved.</p>
+        </div>
+
+        <div class="pinned-layout">
+          <ol class="stage-list" aria-label="Four message stages">
+            <li class="stage-item is-active" data-wf-item="1">
+              <h3><button class="stage-trigger" type="button" data-wf-btn="1" aria-pressed="true">1.0 ingest and route</button></h3>
+              <p>Webhook verifies HMAC, drops duplicate external_id rows, checks opt-out words, and queues event_log.</p>
+            </li>
+            <li class="stage-item" data-wf-item="2">
+              <h3><button class="stage-trigger" type="button" data-wf-btn="2" aria-pressed="false">2.0 reason with memory</button></h3>
+              <p>Worker builds prompts from agent persona, org memory, lead notes, and pgvector catalog excerpts.</p>
+            </li>
+            <li class="stage-item" data-wf-item="3">
+              <h3><button class="stage-trigger" type="button" data-wf-btn="3" aria-pressed="false">3.0 guardrails before send</button></h3>
+              <p>App verifies the 24h window, unauthorized promise rules, and real booking writes before WAHA sends.</p>
+            </li>
+            <li class="stage-item" data-wf-item="4">
+              <h3><button class="stage-trigger" type="button" data-wf-btn="4" aria-pressed="false">4.0 pipeline and follow-up</button></h3>
+              <p>Deal stages update in crm_leads, audit logs record tool calls, and follow-up flows handle silence.</p>
+            </li>
+          </ol>
+
+          <div class="pinned-visual">
+            <div class="well--elevated blueprint" data-slot="workflow" data-kind="product" data-alt="LeadPilot CRM four-stage message trace">
+              <div class="console-head" data-keep>
+                <span class="console-title" id="wf-stage-name">1.0 ingest and route</span>
+                <span class="readout" id="wf-stage-service">app + waha</span>
+              </div>
+              <dl class="console-rows" id="wf-stage-rows" data-keep>
+                <div class="console-rows__item">
+                  <dt>signature</dt>
+                  <dd>hmac verified</dd>
+                </div>
+                <div class="console-rows__item">
+                  <dt>dedupe</dt>
+                  <dd>unique external_id</dd>
+                </div>
+                <div class="console-rows__item">
+                  <dt>router</dt>
+                  <dd>by number, intent, or sender</dd>
+                </div>
+                <div class="console-rows__item">
+                  <dt>human takeover</dt>
+                  <dd>ai silenced when agent replies</dd>
+                </div>
+              </dl>
+              <p class="console-note" id="wf-stage-note" data-keep>Only the published ai_agent_versions row ever answers live customers.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="automations-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="automations-title">follow-ups and anti-ban pacing</h2>
+          <p class="lead">Automated sequences run without anyone typing while protecting your WhatsApp sender reputation.</p>
+        </div>
+
+        <div class="rows">
+          <div class="row">
+            <h3>visual follow-up flows</h3>
+            <p>Drag-and-drop waits, fixed or AI messages, and reply classification move silent leads back to the agent.</p>
+          </div>
+          <div class="row">
+            <h3>event automation rules</h3>
+            <p>Stage moves or form submissions trigger tags, team notifications, and outbound webhooks.</p>
+          </div>
+          <div class="row">
+            <h3>supporting jev classifiers</h3>
+            <p>Smaller background calls handle mood, intent, stage suggestions, and audio transcription on cheaper models.</p>
+          </div>
+          <div class="row">
+            <h3>human-like send pacing</h3>
+            <p>Redis rate limits space outbound messages around 1.2 s, enforce quiet hours, and warm up new numbers.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container letter-close">
+      <div class="letter-close__signoff">leadpilot crm</div>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="./index.html">overview</a>
+        <a href="./workflow.html">workflow</a>
+        <a href="./architecture.html">architecture</a>
+        <a href="./deploy.html">deploy</a>
+      </nav>
+      <p class="footer-meta">next.js, supabase postgres rls, waha, redis, caddy, lgpd ready</p>
+    </div>
+  </footer>
+
+  <script src="./app.js" defer></script>
+  <script>window.hallmarkSlots = (m) => { for (const [k, v] of Object.entries(m)) { const s = document.querySelector(`[data-slot="${k}"]`); if (!s) continue; const im = new Image(); im.src = typeof v === 'string' ? v : v.src; im.alt = (typeof v === 'object' && v.alt) || s.dataset.alt || ''; s.querySelectorAll(':scope > img').forEach((o) => o.remove()); s.prepend(im); } };
+document.querySelectorAll('[data-slot] img').forEach((i) => { if (i.complete && !i.naturalWidth) i.remove(); else i.addEventListener('error', () => i.remove(), { once: true }); });</script>
+</body>
+</html>

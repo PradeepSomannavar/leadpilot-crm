@@ -1,4 +1,4 @@
-// Tablists (hero Before/After groove, board deployment switcher, code environment switcher)
+// Accessible tablists across all pages
 document.querySelectorAll('[role="tablist"]').forEach((tablist) => {
   const tabs = Array.from(tablist.querySelectorAll('[role="tab"]'));
   const activate = (tab) => {
@@ -24,111 +24,145 @@ document.querySelectorAll('[role="tablist"]').forEach((tablist) => {
   });
 });
 
-// Pinned workflow stages
-const stages = {
+// Overview page capability switcher
+const overviewData = {
   '1': {
-    name: '1.0 Ingest and route',
-    service: 'app + waha',
-    note: 'Workers never send directly; every reply passes app safety checks.',
+    name: '1.0 pgvector knowledge',
+    service: 'worker + rag',
+    note: 'Long threads compact into running summaries to keep token spend predictable.',
     rows: [
-      ['Webhook', 'HMAC valid'],
-      ['Router', 'Sales agent'],
-      ['Queue', 'event_log'],
-      ['Takeover', 'AI active']
+      ['indexer', 'rag-indexer worker'],
+      ['embeddings', 'openai or google'],
+      ['memory', 'save_lead_note + org rules']
     ]
   },
   '2': {
-    name: '2.0 Reason with memory',
-    service: 'worker + pgvector',
-    note: 'Helper Jev classifies mood, intent, and stage suggestions.',
+    name: '2.0 instant human handoff',
+    service: 'router + inbox',
+    note: 'Handoff triggers on keywords, legal topics, or AI budget limits.',
     rows: [
-      ['Knowledge', 'search_knowledge'],
-      ['Lead note', 'save_lead_note'],
-      ['Providers', 'Anthropic, OpenAI, OpenRouter'],
-      ['Budget', 'Within AI Usage cap']
+      ['trigger', 'agent reply or keyword'],
+      ['ai state', 'silenced for thread'],
+      ['queue', 'routed to team case']
     ]
   },
   '3': {
-    name: '3.0 Guardrails before send',
-    service: 'app + redis',
-    note: 'No confirmation leaves unless the booking tool saved the slot.',
+    name: '3.0 multi-tenant postgres rls',
+    service: 'supabase + audit',
+    note: 'Append-only api_audit_log retains every change for five years by default.',
     rows: [
-      ['Opt-out', 'Clear'],
-      ['Window', '24h open'],
-      ['Promises', 'Catalog only'],
-      ['Pace', '1.2 s interval']
-    ]
-  },
-  '4': {
-    name: '4.0 Pipeline and follow-up',
-    service: 'scheduler + postgres',
-    note: 'Every tool call, stage change, and message logs to the timeline.',
-    rows: [
-      ['Deal', 'crm_leads updated'],
-      ['Timeline', 'crm_lead_activities'],
-      ['Audit', 'api_audit_log'],
-      ['Follow-up', 'Scheduled on silence']
+      ['isolation', 'fn_user_org_ids()'],
+      ['roles', 'viewer, agent, manager, admin'],
+      ['privacy', 'lgpd export + anonymization']
     ]
   }
 };
 
-const stageButtons = Array.from(document.querySelectorAll('[data-stage-btn]'));
-const stageItems = Array.from(document.querySelectorAll('[data-stage-item]'));
-const wfName = document.getElementById('wf-stage-name');
-const wfService = document.getElementById('wf-stage-service');
-const wfRows = document.getElementById('wf-stage-rows');
-const wfNote = document.getElementById('wf-stage-note');
-
-const setStage = (id) => {
-  const data = stages[id];
-  if (!data || !wfName || !wfRows) return;
-  stageButtons.forEach((btn) => {
-    btn.setAttribute('aria-pressed', String(btn.dataset.stageBtn === id));
-  });
-  stageItems.forEach((item) => {
-    item.classList.toggle('is-active', item.dataset.stageItem === id);
-  });
-  wfName.textContent = data.name;
-  wfService.textContent = data.service;
-  wfNote.textContent = data.note;
-  wfRows.replaceChildren(
-    ...data.rows.map(([label, val]) => {
-      const wrap = document.createElement('div');
-      wrap.className = 'console-rows__item';
-      const dt = document.createElement('dt');
-      dt.textContent = label;
-      const dd = document.createElement('dd');
-      dd.className = 'fig';
-      dd.textContent = val;
-      wrap.append(dt, dd);
-      return wrap;
-    })
-  );
+// Workflow page 4-stage trace switcher
+const workflowData = {
+  '1': {
+    name: '1.0 ingest and route',
+    service: 'app + waha',
+    note: 'Only the published ai_agent_versions row ever answers live customers.',
+    rows: [
+      ['signature', 'hmac verified'],
+      ['dedupe', 'unique external_id'],
+      ['router', 'by number, intent, or sender'],
+      ['human takeover', 'ai silenced when agent replies']
+    ]
+  },
+  '2': {
+    name: '2.0 reason with memory',
+    service: 'worker + pgvector',
+    note: 'Supporting helper Jev classifies mood, intent, and stage suggestions.',
+    rows: [
+      ['knowledge', 'search_knowledge excerpts'],
+      ['lead memory', 'save_lead_note facts'],
+      ['providers', 'anthropic, openai, openrouter'],
+      ['budget', 'within ai usage cap']
+    ]
+  },
+  '3': {
+    name: '3.0 guardrails before send',
+    service: 'app + redis',
+    note: 'Workers never send directly; every reply passes app safety checks.',
+    rows: [
+      ['opt-out', 'stop keywords blocked'],
+      ['window', 'whatsapp 24h window open'],
+      ['promises', 'booking tool must save first'],
+      ['pacing', '1.2 s interval via redis']
+    ]
+  },
+  '4': {
+    name: '4.0 pipeline and follow-up',
+    service: 'scheduler + postgres',
+    note: 'Every tool call, stage change, and message logs to the deal timeline.',
+    rows: [
+      ['deal', 'crm_leads stage updated'],
+      ['timeline', 'crm_lead_activities appended'],
+      ['audit', 'api_audit_log written'],
+      ['follow-up', 'visual flow on silence']
+    ]
+  }
 };
 
-stageButtons.forEach((btn) => {
-  btn.addEventListener('click', () => setStage(btn.dataset.stageBtn));
-});
+const bindStageSwitcher = (btnAttr, itemAttr, dataset) => {
+  const btns = Array.from(document.querySelectorAll(`[${btnAttr}]`));
+  const items = Array.from(document.querySelectorAll(`[${itemAttr}]`));
+  const nameEl = document.getElementById('wf-stage-name');
+  const serviceEl = document.getElementById('wf-stage-service');
+  const rowsEl = document.getElementById('wf-stage-rows');
+  const noteEl = document.getElementById('wf-stage-note');
+  if (!btns.length || !nameEl || !rowsEl) return;
 
-// Copy code commands
+  btns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const id = btn.getAttribute(btnAttr);
+      const data = dataset[id];
+      if (!data) return;
+      btns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+      items.forEach((it) => it.classList.toggle('is-active', it.getAttribute(itemAttr) === id));
+      nameEl.textContent = data.name;
+      serviceEl.textContent = data.service;
+      noteEl.textContent = data.note;
+      rowsEl.replaceChildren(
+        ...data.rows.map(([k, v]) => {
+          const row = document.createElement('div');
+          row.className = 'console-rows__item';
+          const dt = document.createElement('dt');
+          dt.textContent = k;
+          const dd = document.createElement('dd');
+          dd.textContent = v;
+          row.append(dt, dd);
+          return row;
+        })
+      );
+    });
+  });
+};
+
+bindStageSwitcher('data-stage-btn', 'data-stage-item', overviewData);
+bindStageSwitcher('data-wf-btn', 'data-wf-item', workflowData);
+
+// Copy active CLI commands
 const copyBtn = document.getElementById('copy-cmd');
 if (copyBtn) {
   copyBtn.addEventListener('click', async () => {
-    const activePanel = document.querySelector('.code-sheet:not([hidden]) code');
-    if (!activePanel) return;
+    const activeCode = document.querySelector('.code-block:not([hidden]) code');
+    if (!activeCode) return;
     try {
-      await navigator.clipboard.writeText(activePanel.textContent.trim());
-      copyBtn.textContent = 'Copied';
+      await navigator.clipboard.writeText(activeCode.textContent.trim());
+      copyBtn.textContent = 'copied';
       setTimeout(() => {
-        copyBtn.textContent = 'Copy commands';
+        copyBtn.textContent = 'copy commands';
       }, 2500);
     } catch {
-      copyBtn.textContent = 'Copy failed';
+      copyBtn.textContent = 'copy failed';
     }
   });
 }
 
-// Honest unconnected workspace request form
+// Honest unconnected workspace trial form
 document.querySelectorAll('form[data-endpoint]').forEach((form) => {
   const input = form.querySelector('input');
   const help = form.querySelector('[aria-live]');

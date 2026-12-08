@@ -1,25 +1,17 @@
-# LeadPilot CRM Landing Page
+# LeadPilot CRM
 
-Landing page for **LeadPilot CRM**, built from the system architecture guide (`leadpilot-guide.html`) using the Hallmark design system (`Coral` theme, `modern-minimal` genre, `Narrative Workflow` shape).
+Multi-page marketing and architecture site for **LeadPilot CRM**, built from `leadpilot-guide.html` using the Hallmark design system (`Lumen` theme, `atmospheric` genre, `Feature Stack` shape).
 
-## Files
+## Pages
 
-- `index.html` — Page markup with floating-pill nav, Settled Coral desk hero (`LeadPilot turn` / `Manual inbox`), WhatsApp guardrail rows, 4-stage Pinned workflow, Coral board deployment/billing switcher, workspace request & CLI workbench, and mast footer.
-- `tokens.css` — Coral theme OKLCH palette, typography (`General Sans` + `Geist Mono`), spacing, and surface tokens.
-- `base.css` — Reset, accessibility, container grid, and `data-slot` rules.
-- `styles.css` — Page layout and Coral cotton-stationery / board styling.
-- `app.js` — Accessible tablists, interactive workflow stage inspector, clipboard copy, and form validation.
-- `cotton.svg`, `felt.svg` — Generated SVG paper and desk textures.
+- `index.html` — Overview, blueprint message path (`waha -> event_log -> rag + calendar -> guardrails -> crm_leads`), core capabilities, FAQ, and local setup commands.
+- `workflow.html` — Four-stage message lifecycle (`1.0 ingest and route` through `4.0 pipeline and follow-up`), follow-up flows, Jev classifiers, and anti-ban pacing.
+- `architecture.html` — `docker-compose.prod.yml` services, single-server VPS vs. shared Postgres RLS SaaS comparison, and Stripe/Asaas billing engine.
+- `deploy.html` — Hosted workspace request form, local dev / production VPS CLI workbench, and verification suite reference.
+- `vercel.json` — Clean URL routing for static Vercel hosting.
 
-## Preview locally
-
-Open `index.html` directly or serve the folder with any static server:
+## Local preview
 
 ```sh
 npx serve .
 ```
-
-## Replacing product slots & wiring the form
-
-- **Product screenshots:** Call `window.hallmarkSlots({ hero: 'path/to/hero.png', workflow: 'path/to/workflow.png' })` or drop `<img>` elements directly inside `[data-slot="hero"]` and `[data-slot="workflow"]`.
-- **Workspace form:** Set `data-endpoint="https://your-api/..."` on `<form class="signup" data-endpoint="">` in `index.html` to connect trial requests to your backend.

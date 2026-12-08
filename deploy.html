@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>deploy: start a leadpilot crm trial or boot locally</title>
+  <meta name="description" content="Request a hosted LeadPilot CRM workspace or launch local Supabase, Next.js, and the AI worker on your own server.">
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Geist:wght@400;500&family=Geist+Mono:wght@400&display=swap">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body id="top">
+  <a class="skip" href="#main">skip to content</a>
+
+  <header class="site-header">
+    <div class="container masthead">
+      <nav class="nav-links" aria-label="Primary">
+        <a href="./index.html">overview</a>
+        <a href="./workflow.html">workflow</a>
+        <a href="./architecture.html">architecture</a>
+        <a href="./deploy.html" aria-current="page">deploy</a>
+      </nav>
+      <a class="brand" href="./index.html" aria-label="LeadPilot CRM home">leadpilot crm</a>
+      <div class="masthead__actions">
+        <a class="btn btn--secondary" href="./workflow.html">trace a turn</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero--corridor hero--subpage" aria-labelledby="deploy-hero-title">
+      <div class="container corridor">
+        <h1 id="deploy-hero-title">boot locally or <span class="verb">launch</span> on a vps.</h1>
+        <p class="lead">Request a hosted workspace or boot Supabase, Next.js, and worker locally.</p>
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="#trial">request workspace</a>
+          <a class="btn btn--secondary" href="#commands">cli commands</a>
+        </div>
+        <p class="hero__meta">local-supabase.sh, pnpm dev, pnpm worker, hostgator-setup-kit</p>
+      </div>
+    </section>
+
+    <section class="section section--alt" id="trial" aria-labelledby="trial-title">
+      <div class="container form-grid">
+        <div class="well">
+          <h2 id="trial-title">hosted workspace</h2>
+          <p class="console-note">Scan a WhatsApp QR code, publish your first agent, and test guardrails before going live.</p>
+          <form class="signup" data-endpoint="" novalidate>
+            <label class="field-label" for="workspace-email">work email</label>
+            <div class="signup__row">
+              <input id="workspace-email" name="email" type="email" autocomplete="email" placeholder="team@example.com" required>
+              <button class="btn btn--secondary" type="submit">request setup</button>
+            </div>
+            <p class="signup__help" id="workspace-help" aria-live="polite"></p>
+          </form>
+        </div>
+
+        <div class="well--elevated" id="commands">
+          <div class="code-bar">
+            <div class="seg" role="tablist" aria-label="Environment commands">
+              <button class="seg__btn" type="button" role="tab" aria-selected="true" aria-controls="deploy-local" id="deploy-tab-local">local dev</button>
+              <button class="seg__btn" type="button" role="tab" aria-selected="false" aria-controls="deploy-vps" id="deploy-tab-vps" tabindex="-1">production vps</button>
+            </div>
+            <button class="btn btn--secondary" type="button" id="copy-cmd">copy commands</button>
+          </div>
+
+          <pre class="code-block" id="deploy-local" role="tabpanel" aria-labelledby="deploy-tab-local"><code>bash scripts/local-supabase.sh
+cp .env.example .env.local
+pnpm install &amp;&amp; pnpm dev
+pnpm worker</code></pre>
+
+          <pre class="code-block" id="deploy-vps" role="tabpanel" aria-labelledby="deploy-tab-vps" hidden><code>cd hostgator-setup-kit
+bash install.sh
+docker compose -f docker-compose.prod.yml ps</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="checks-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="checks-title">verification commands</h2>
+          <p class="lead">Built-in test suites cover unit logic, Postgres Row Level Security, and shell installers.</p>
+        </div>
+
+        <div class="well">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th scope="col">command</th>
+                <th scope="col">suite</th>
+                <th scope="col">what it verifies</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">pnpm typecheck</th>
+                <td data-label="suite">typescript</td>
+                <td data-label="what it verifies">Static types across app, API, and worker</td>
+              </tr>
+              <tr>
+                <th scope="row">pnpm lint</th>
+                <td data-label="suite">linter</td>
+                <td data-label="what it verifies">Code style and lint rules</td>
+              </tr>
+              <tr>
+                <th scope="row">pnpm test:unit</th>
+                <td data-label="suite">vitest</td>
+                <td data-label="what it verifies">Agent guardrails, routers, and CRM logic</td>
+              </tr>
+              <tr>
+                <th scope="row">pnpm test:db</th>
+                <td data-label="suite">postgres rls</td>
+                <td data-label="what it verifies">organization_id row-level isolation</td>
+              </tr>
+              <tr>
+                <th scope="row">pnpm test:shell</th>
+                <td data-label="suite">installer</td>
+                <td data-label="what it verifies">VPS install.sh and backup.sh scripts</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container letter-close">
+      <div class="letter-close__signoff">leadpilot crm</div>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="./index.html">overview</a>
+        <a href="./workflow.html">workflow</a>
+        <a href="./architecture.html">architecture</a>
+        <a href="./deploy.html">deploy</a>
+      </nav>
+      <p class="footer-meta">next.js, supabase postgres rls, waha, redis, caddy, lgpd ready</p>
+    </div>
+  </footer>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>

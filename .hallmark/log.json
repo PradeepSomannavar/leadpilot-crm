@@ -1,5 +1,33 @@
 [
  {
+  "shape": "Feature Stack",
+  "theme": "lumen",
+  "axes": "dark/roman-serif/warm",
+  "hero": "Corridor",
+  "nav": "masthead",
+  "footer": "letter close",
+  "imagery": "the product built in integration and workflow slots",
+  "photos": [],
+  "entry": "index.html",
+  "fingerprint": "Centred display|Two-column asymmetric|Hairline|Solid|Tightly cropped to the grid|None",
+  "sections": [
+   "hero",
+   "blueprint-path",
+   "pinned",
+   "rows",
+   "code",
+   "footer"
+  ],
+  "signature": "Rose-underlined hero verb over blueprint path well",
+  "waived": [
+   "38iii",
+   "47c"
+  ],
+  "prompt": "LeadPilot CRM multi-page Lumen redesign",
+  "date": "2026-12-08",
+  "mode": "build"
+ },
+ {
   "shape": "Narrative Workflow",
   "theme": "coral",
   "axes": "light/grotesk-sans/warm",
