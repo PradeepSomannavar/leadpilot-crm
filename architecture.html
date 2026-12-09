@@ -3,189 +3,117 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>architecture: leadpilot crm docker services and multi-tenant saas</title>
-  <meta name="description" content="Explore LeadPilot CRM Docker services, Postgres Row Level Security multi-tenancy, and Stripe or Asaas SaaS billing.">
+  <title>Architecture: how LeadPilot CRM is built and hosted</title>
+  <meta name="description" content="The services behind LeadPilot CRM, how companies are kept apart with Row Level Security, and the two ways to sell it.">
   <script>document.documentElement.classList.add('js');</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Geist:wght@400;500&family=Geist+Mono:wght@400&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@100,400;100,500;125,300&display=swap">
   <link rel="stylesheet" href="./styles.css">
 </head>
-<body id="top">
-  <a class="skip" href="#main">skip to content</a>
-
-  <header class="site-header">
-    <div class="container masthead">
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="banner"><div class="container"><a href="./deploy.html#commands">Run locally in four commands.</a></div></div>
+  <header class="bar" data-bar>
+    <div class="container">
+      <a class="brand" href="./index.html" aria-label="LeadPilot CRM home">LeadPilot</a>
       <nav class="nav-links" aria-label="Primary">
-        <a href="./index.html">overview</a>
-        <a href="./workflow.html">workflow</a>
-        <a href="./architecture.html" aria-current="page">architecture</a>
-        <a href="./deploy.html">deploy</a>
+        <a href="./index.html">Product</a>
+        <a href="./workflow.html">Workflow</a>
+        <a href="./architecture.html" aria-current="page">Architecture</a>
+        <a href="./deploy.html">Deploy</a>
       </nav>
-      <a class="brand" href="./index.html" aria-label="LeadPilot CRM home">leadpilot crm</a>
-      <div class="masthead__actions">
-        <a class="btn btn--secondary" href="./deploy.html">start trial</a>
-      </div>
+      <a class="btn btn--secondary btn--sm" href="./deploy.html#trial">Start free trial</a>
     </div>
   </header>
 
   <main id="main">
-    <section class="hero--corridor hero--subpage" aria-labelledby="arch-hero-title">
-      <div class="container corridor">
-        <h1 id="arch-hero-title">one stack, <span class="verb">isolated</span> per company.</h1>
-        <p class="lead">Run one Docker stack per VPS or shared Postgres RLS SaaS.</p>
-        <div class="hero__actions">
-          <a class="btn btn--primary" href="./deploy.html">deploy now</a>
-          <a class="btn btn--secondary" href="#services">inspect services</a>
-        </div>
-        <p class="hero__meta">docker-compose.prod.yml, supabase postgres rls, stripe, asaas</p>
+    <section class="hero hero--banner" aria-labelledby="arch-title">
+      <div class="container hero__inner settle">
+        <h1 id="arch-title">One app, a few workers, one database.</h1>
+        <p class="lead">Every piece runs in Docker on a server you control.</p>
       </div>
     </section>
 
-    <section class="section section--alt" id="services" aria-labelledby="services-title">
+    <section class="section" aria-labelledby="svc-title">
       <div class="container">
         <div class="section-head">
-          <h2 id="services-title">docker compose services</h2>
-          <p class="lead">Every container in docker-compose.prod.yml has a single, bounded responsibility.</p>
+          <h2 id="svc-title">What runs on the server</h2>
+          <p class="lead">Each service has one job, so a failure stays small.</p>
         </div>
+        <table class="table">
+          <thead><tr><th scope="col">Service</th><th scope="col">What it does</th><th scope="col">If it stops</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">app</th><td data-label="What it does">Screens, REST API, webhooks</td><td data-label="If it stops">Nothing works</td></tr>
+            <tr><th scope="row">worker</th><td data-label="What it does">Agent turns, transcription, indexing</td><td data-label="If it stops">The AI stops replying</td></tr>
+            <tr><th scope="row">scheduler</th><td data-label="What it does">Follow-ups and reminders</td><td data-label="If it stops">Follow-ups pause</td></tr>
+            <tr><th scope="row">waha</th><td data-label="What it does">One WhatsApp session per number</td><td data-label="If it stops">Numbers go offline</td></tr>
+            <tr><th scope="row">Supabase</th><td data-label="What it does">Postgres, login, files, live updates</td><td data-label="If it stops">Everything stops</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
 
-        <div class="well">
-          <table class="data-table">
-            <thead>
-              <tr>
-                <th scope="col">service</th>
-                <th scope="col">responsibility</th>
-                <th scope="col">if stopped</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <th scope="row">app</th>
-                <td data-label="responsibility">Next.js screens, /api/v1 REST API, webhooks, MCP server</td>
-                <td data-label="if stopped">Screens and incoming webhooks halt</td>
-              </tr>
-              <tr>
-                <th scope="row">worker</th>
-                <td data-label="responsibility">AI agent turns, audio transcription, RAG indexing, LGPD exports</td>
-                <td data-label="if stopped">Messages save, AI replies pause</td>
-              </tr>
-              <tr>
-                <th scope="row">scheduler</th>
-                <td data-label="responsibility">Timed /api/v1/cron routes for follow-ups and reminders</td>
-                <td data-label="if stopped">Follow-ups and reminders pause</td>
-              </tr>
-              <tr>
-                <th scope="row">waha + redis</th>
-                <td data-label="responsibility">WhatsApp Web QR sessions and anti-ban rate limiting</td>
-                <td data-label="if stopped">WhatsApp sessions go offline</td>
-              </tr>
-              <tr>
-                <th scope="row">supabase</th>
-                <td data-label="responsibility">Postgres (~160 tables), Auth, Storage, Realtime, pgvector</td>
-                <td data-label="if stopped">Core database and auth stop</td>
-              </tr>
-            </tbody>
-          </table>
+    <section class="section section--band" aria-labelledby="models-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="models-title">Two ways to sell it</h2>
+          <div class="seg" role="tablist" aria-label="Hosting model">
+            <button class="seg__btn" type="button" role="tab" aria-selected="true" aria-controls="m-vps" id="t-vps">One server per client</button>
+            <button class="seg__btn" type="button" role="tab" aria-selected="false" aria-controls="m-saas" id="t-saas" tabindex="-1">Shared SaaS</button>
+          </div>
+        </div>
+        <div class="bento">
+          <div class="tile tile--6 tile--raised" id="m-vps" role="tabpanel" aria-labelledby="t-vps">
+            <ul class="checks">
+              <li><span>Data</span><b>Own server and database</b></li>
+              <li><span>Install</span><b>install.sh</b></li>
+              <li><span>Updates</span><b>update.sh per server</b></li>
+              <li><span>AI keys</span><b>The client’s own</b></li>
+            </ul>
+            <div><h3>Private by default</h3><p>Simple to explain, simple to bill. Each client keeps their data.</p></div>
+          </div>
+          <div class="tile tile--6 tile--raised" id="m-saas" role="tabpanel" aria-labelledby="t-saas" hidden>
+            <ul class="checks">
+              <li><span>Data</span><b>Row Level Security</b></li>
+              <li><span>Billing</span><b>Stripe or Asaas</b></li>
+              <li><span>Admin</span><b>/admin for every company</b></li>
+              <li><span>AI keys</span><b>Shared, with a budget</b></li>
+            </ul>
+            <div><h3>Many companies, one install</h3><p>Plans, trials, self sign-up and suspension are already built.</p></div>
+          </div>
+          <div class="tile tile--6">
+            <div class="figures" style="grid-template-columns: repeat(2, minmax(0, 1fr));">
+              <div><span class="fig">~160</span><p>Postgres tables, one baseline file</p></div>
+              <div><span class="fig">4<small> roles</small></span><p>Inside every company</p></div>
+            </div>
+            <div><h3>Companies never see each other</h3><p>Every table carries organization_id. Postgres hides every other company’s rows.</p></div>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="section" id="models" aria-labelledby="models-title">
-      <div class="container">
-        <div class="section-head section-head--split">
-          <div>
-            <h2 id="models-title">single-server vps or shared saas</h2>
-            <p class="lead">Switch between deployment models and built-in Stripe or Asaas billing controls.</p>
-          </div>
-          <div class="seg" role="tablist" aria-label="Hosting and billing view">
-            <button class="seg__btn" type="button" role="tab" aria-selected="true" aria-controls="arch-models" id="arch-tab-models">deployment models</button>
-            <button class="seg__btn" type="button" role="tab" aria-selected="false" aria-controls="arch-billing" id="arch-tab-billing" tabindex="-1">saas billing engine</button>
-          </div>
-        </div>
-
-        <div class="well--elevated" id="arch-models" role="tabpanel" aria-labelledby="arch-tab-models">
-          <table class="data-table">
-            <thead>
-              <tr>
-                <th scope="col">dimension</th>
-                <th scope="col">single-server vps</th>
-                <th scope="col">shared saas</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <th scope="row">isolation</th>
-                <td data-label="single-server vps">Dedicated server and database per client</td>
-                <td data-label="shared saas">organization_id Postgres RLS</td>
-              </tr>
-              <tr>
-                <th scope="row">installer</th>
-                <td data-label="single-server vps">install.sh, update.sh, backup.sh</td>
-                <td data-label="shared saas">Single installation with /admin</td>
-              </tr>
-              <tr>
-                <th scope="row">ai keys</th>
-                <td data-label="single-server vps">Client-owned encrypted keys</td>
-                <td data-label="shared saas">Shared key with AI Usage budget cap</td>
-              </tr>
-              <tr>
-                <th scope="row">voice option</th>
-                <td data-label="single-server vps">wacalls, asterisk, voice-agent</td>
-                <td data-label="shared saas">WhatsApp, Instagram, Telegram</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-
-        <div class="well--elevated" id="arch-billing" role="tabpanel" aria-labelledby="arch-tab-billing" hidden>
-          <table class="data-table">
-            <thead>
-              <tr>
-                <th scope="col">saas capability</th>
-                <th scope="col">implementation</th>
-                <th scope="col">screen</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <th scope="row">plan quotas</th>
-                <td data-label="implementation">Seat, channel, and AI spend limits</td>
-                <td data-label="screen">Admin plans</td>
-              </tr>
-              <tr>
-                <th scope="row">payments</th>
-                <td data-label="implementation">Stripe and Asaas webhooks, dunning, trials</td>
-                <td data-label="screen">Admin billing</td>
-              </tr>
-              <tr>
-                <th scope="row">branding</th>
-                <td data-label="implementation">Name, logo, and accent per tenant</td>
-                <td data-label="screen">Admin branding</td>
-              </tr>
-              <tr>
-                <th scope="row">support access</th>
-                <td data-label="implementation">Time-limited logged impersonation</td>
-                <td data-label="screen">api_audit_log</td>
-              </tr>
-            </tbody>
-          </table>
+    <section class="section" aria-labelledby="close-title">
+      <div class="container close">
+        <h2 id="close-title">Ready to put it on a server?</h2>
+        <div class="close__actions">
+          <a class="btn btn--primary" href="./deploy.html#trial">Start free trial</a>
+          <a class="btn btn--secondary" href="./deploy.html#commands">See the commands</a>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="container letter-close">
-      <div class="letter-close__signoff">leadpilot crm</div>
-      <nav class="footer-links" aria-label="Footer">
-        <a href="./index.html">overview</a>
-        <a href="./workflow.html">workflow</a>
-        <a href="./architecture.html">architecture</a>
-        <a href="./deploy.html">deploy</a>
-      </nav>
-      <p class="footer-meta">next.js, supabase postgres rls, waha, redis, caddy, lgpd ready</p>
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div><p class="footer__brand">LeadPilot</p><p class="muted">Sales CRM with AI agents on WhatsApp.</p></div>
+        <nav aria-label="Product"><h2>Product</h2><ul><li><a href="./index.html">Overview</a></li><li><a href="./workflow.html">Workflow</a></li></ul></nav>
+        <nav aria-label="Platform"><h2>Platform</h2><ul><li><a href="./architecture.html">Architecture</a></li><li><a href="./deploy.html">Deploy</a></li></ul></nav>
+        <nav aria-label="Start"><h2>Start</h2><ul><li><a href="./deploy.html#trial">Free trial</a></li><li><a href="./deploy.html#commands">Local setup</a></li></ul></nav>
+      </div>
+      <p class="footer__legal">LeadPilot CRM. Built on Next.js, Supabase and WAHA. LGPD ready.</p>
     </div>
   </footer>
-
   <script src="./app.js" defer></script>
 </body>
 </html>

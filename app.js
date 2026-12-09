@@ -1,192 +1,90 @@
-// Accessible tablists across all pages
-document.querySelectorAll('[role="tablist"]').forEach((tablist) => {
-  const tabs = Array.from(tablist.querySelectorAll('[role="tab"]'));
-  const activate = (tab) => {
-    tabs.forEach((t) => {
-      const selected = t === tab;
-      t.setAttribute('aria-selected', String(selected));
-      t.tabIndex = selected ? 0 : -1;
-      const panelId = t.getAttribute('aria-controls');
-      const panel = panelId ? document.getElementById(panelId) : null;
-      if (panel) panel.hidden = !selected;
+// Retracting bar: hides on scroll down, returns on scroll up
+const bar = document.querySelector('[data-bar]');
+if (bar) {
+  let last = window.scrollY, ticking = false;
+  window.addEventListener('scroll', () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => {
+      const y = window.scrollY;
+      bar.classList.toggle('is-hidden', y > last && y > 200);
+      last = y;
+      ticking = false;
     });
-  };
+  }, { passive: true });
+  bar.addEventListener('focusin', () => bar.classList.remove('is-hidden'));
+}
 
-  tabs.forEach((tab, idx) => {
+// Tablists
+document.querySelectorAll('[role="tablist"]').forEach((list) => {
+  const tabs = Array.from(list.querySelectorAll('[role="tab"]'));
+  const activate = (tab) => tabs.forEach((t) => {
+    const on = t === tab;
+    t.setAttribute('aria-selected', String(on));
+    t.tabIndex = on ? 0 : -1;
+    const p = document.getElementById(t.getAttribute('aria-controls'));
+    if (p) p.hidden = !on;
+  });
+  tabs.forEach((tab, i) => {
     tab.addEventListener('click', () => activate(tab));
     tab.addEventListener('keydown', (e) => {
       if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
       e.preventDefault();
-      const next = tabs[(idx + (e.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length];
-      activate(next);
-      next.focus();
+      const next = tabs[(i + (e.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length];
+      activate(next); next.focus();
     });
   });
 });
 
-// Overview page capability switcher
-const overviewData = {
-  '1': {
-    name: '1.0 pgvector knowledge',
-    service: 'worker + rag',
-    note: 'Long threads compact into running summaries to keep token spend predictable.',
-    rows: [
-      ['indexer', 'rag-indexer worker'],
-      ['embeddings', 'openai or google'],
-      ['memory', 'save_lead_note + org rules']
-    ]
-  },
-  '2': {
-    name: '2.0 instant human handoff',
-    service: 'router + inbox',
-    note: 'Handoff triggers on keywords, legal topics, or AI budget limits.',
-    rows: [
-      ['trigger', 'agent reply or keyword'],
-      ['ai state', 'silenced for thread'],
-      ['queue', 'routed to team case']
-    ]
-  },
-  '3': {
-    name: '3.0 multi-tenant postgres rls',
-    service: 'supabase + audit',
-    note: 'Append-only api_audit_log retains every change for five years by default.',
-    rows: [
-      ['isolation', 'fn_user_org_ids()'],
-      ['roles', 'viewer, agent, manager, admin'],
-      ['privacy', 'lgpd export + anonymization']
-    ]
-  }
+// Stage inspector (index and workflow)
+const stages = {
+  '1': { title: 'The message lands', svc: 'app and WAHA', note: 'If a teammate has taken the chat, the agent stays silent.',
+    rows: [['Signature', 'HMAC verified'], ['Duplicate', 'Dropped by external_id'], ['Opt-out words', 'None found'], ['Router', 'Sales agent']] },
+  '2': { title: 'The agent thinks', svc: 'worker', note: 'Long conversations are summarised so prompts stay short and cheap.',
+    rows: [['Persona', 'Published version only'], ['Knowledge', 'Excerpts from your documents'], ['Lead memory', 'Preferences saved earlier'], ['Tools', 'Calendar, deals, catalog']] },
+  '3': { title: 'The reply is checked', svc: 'app guardrails', note: 'The worker never sends on its own. Every reply comes back through the app.',
+    rows: [['Opted out', 'No'], ['24-hour window', 'Open'], ['Discount promised', 'None'], ['Booking claimed', 'Saved by tool']] },
+  '4': { title: 'The deal moves', svc: 'database', note: 'Every tool call is in the audit log: who, what and when.',
+    rows: [['Stage', 'New to Qualified'], ['Timeline', 'Reply and booking added'], ['Audit log', 'Written'], ['Follow-up', 'Reminder scheduled']] }
 };
-
-// Workflow page 4-stage trace switcher
-const workflowData = {
-  '1': {
-    name: '1.0 ingest and route',
-    service: 'app + waha',
-    note: 'Only the published ai_agent_versions row ever answers live customers.',
-    rows: [
-      ['signature', 'hmac verified'],
-      ['dedupe', 'unique external_id'],
-      ['router', 'by number, intent, or sender'],
-      ['human takeover', 'ai silenced when agent replies']
-    ]
-  },
-  '2': {
-    name: '2.0 reason with memory',
-    service: 'worker + pgvector',
-    note: 'Supporting helper Jev classifies mood, intent, and stage suggestions.',
-    rows: [
-      ['knowledge', 'search_knowledge excerpts'],
-      ['lead memory', 'save_lead_note facts'],
-      ['providers', 'anthropic, openai, openrouter'],
-      ['budget', 'within ai usage cap']
-    ]
-  },
-  '3': {
-    name: '3.0 guardrails before send',
-    service: 'app + redis',
-    note: 'Workers never send directly; every reply passes app safety checks.',
-    rows: [
-      ['opt-out', 'stop keywords blocked'],
-      ['window', 'whatsapp 24h window open'],
-      ['promises', 'booking tool must save first'],
-      ['pacing', '1.2 s interval via redis']
-    ]
-  },
-  '4': {
-    name: '4.0 pipeline and follow-up',
-    service: 'scheduler + postgres',
-    note: 'Every tool call, stage change, and message logs to the deal timeline.',
-    rows: [
-      ['deal', 'crm_leads stage updated'],
-      ['timeline', 'crm_lead_activities appended'],
-      ['audit', 'api_audit_log written'],
-      ['follow-up', 'visual flow on silence']
-    ]
-  }
+const stepBtns = Array.from(document.querySelectorAll('[data-step-btn]'));
+const insp = { title: document.getElementById('insp-title'), svc: document.getElementById('insp-svc'), rows: document.getElementById('insp-rows'), note: document.getElementById('insp-note') };
+const show = (id) => {
+  const d = stages[id];
+  if (!d || !insp.rows) return;
+  stepBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.stepBtn === id)));
+  document.querySelectorAll('[data-step]').forEach((s) => s.classList.toggle('is-active', s.dataset.step === id));
+  insp.title.textContent = d.title; insp.svc.textContent = d.svc; insp.note.textContent = d.note;
+  insp.rows.replaceChildren(...d.rows.map(([k, v]) => {
+    const row = document.createElement('div'), dt = document.createElement('dt'), dd = document.createElement('dd');
+    dt.textContent = k; dd.textContent = v; row.append(dt, dd); return row;
+  }));
 };
+stepBtns.forEach((b) => b.addEventListener('click', () => show(b.dataset.stepBtn)));
 
-const bindStageSwitcher = (btnAttr, itemAttr, dataset) => {
-  const btns = Array.from(document.querySelectorAll(`[${btnAttr}]`));
-  const items = Array.from(document.querySelectorAll(`[${itemAttr}]`));
-  const nameEl = document.getElementById('wf-stage-name');
-  const serviceEl = document.getElementById('wf-stage-service');
-  const rowsEl = document.getElementById('wf-stage-rows');
-  const noteEl = document.getElementById('wf-stage-note');
-  if (!btns.length || !nameEl || !rowsEl) return;
-
-  btns.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const id = btn.getAttribute(btnAttr);
-      const data = dataset[id];
-      if (!data) return;
-      btns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
-      items.forEach((it) => it.classList.toggle('is-active', it.getAttribute(itemAttr) === id));
-      nameEl.textContent = data.name;
-      serviceEl.textContent = data.service;
-      noteEl.textContent = data.note;
-      rowsEl.replaceChildren(
-        ...data.rows.map(([k, v]) => {
-          const row = document.createElement('div');
-          row.className = 'console-rows__item';
-          const dt = document.createElement('dt');
-          dt.textContent = k;
-          const dd = document.createElement('dd');
-          dd.textContent = v;
-          row.append(dt, dd);
-          return row;
-        })
-      );
-    });
-  });
-};
-
-bindStageSwitcher('data-stage-btn', 'data-stage-item', overviewData);
-bindStageSwitcher('data-wf-btn', 'data-wf-item', workflowData);
-
-// Copy active CLI commands
+// Copy commands
 const copyBtn = document.getElementById('copy-cmd');
 if (copyBtn) {
   copyBtn.addEventListener('click', async () => {
-    const activeCode = document.querySelector('.code-block:not([hidden]) code');
-    if (!activeCode) return;
-    try {
-      await navigator.clipboard.writeText(activeCode.textContent.trim());
-      copyBtn.textContent = 'copied';
-      setTimeout(() => {
-        copyBtn.textContent = 'copy commands';
-      }, 2500);
-    } catch {
-      copyBtn.textContent = 'copy failed';
-    }
+    const code = document.querySelector('.code:not([hidden]) code');
+    if (!code) return;
+    try { await navigator.clipboard.writeText(code.textContent.trim()); copyBtn.textContent = 'Copied'; }
+    catch { copyBtn.textContent = 'Copy failed'; }
+    setTimeout(() => { copyBtn.textContent = 'Copy commands'; }, 2500);
   });
 }
 
-// Honest unconnected workspace trial form
+// Form that posts nowhere yet
 document.querySelectorAll('form[data-endpoint]').forEach((form) => {
-  const input = form.querySelector('input');
-  const help = form.querySelector('[aria-live]');
-  if (!input || !help) return;
+  const input = form.querySelector('input'), help = form.querySelector('[aria-live]');
   form.addEventListener('submit', (e) => {
     e.preventDefault();
     const ok = input.checkValidity();
     input.toggleAttribute('aria-invalid', !ok);
-    if (!ok) {
-      input.setAttribute('aria-describedby', help.id);
-      help.textContent = 'That address looks incomplete. Write it as name@example.com.';
-      input.focus();
-      return;
-    }
-    if (!form.dataset.endpoint) {
-      help.textContent = 'Nothing was sent: this form is not connected yet.';
-      return;
-    }
+    if (!ok) { input.setAttribute('aria-describedby', help.id); help.textContent = 'That address looks incomplete. Write it as name@example.com.'; input.focus(); return; }
+    if (!form.dataset.endpoint) { help.textContent = 'Nothing was sent: this form is not connected yet.'; return; }
     fetch(form.dataset.endpoint, { method: 'POST', body: new FormData(form) })
-      .then((r) => {
-        help.textContent = r.ok ? 'Request received for ' + input.value.trim() + '.' : 'That did not go through. Try again in a minute.';
-      })
-      .catch(() => {
-        help.textContent = 'That did not go through. Try again in a minute.';
-      });
+      .then((r) => { help.textContent = r.ok ? 'Request received for ' + input.value.trim() + '.' : 'That did not go through. Try again in a minute.'; })
+      .catch(() => { help.textContent = 'That did not go through. Try again in a minute.'; });
   });
 });

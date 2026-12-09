@@ -1,5 +1,34 @@
 [
  {
+  "mode": "redesign",
+  "depth": "full",
+  "scope": "site",
+  "shape": "Bento Grid",
+  "theme": "midnight",
+  "axes": "dark/grotesk-sans/cool",
+  "hero": "Stage",
+  "nav": "banner over a retracting bar",
+  "footer": "index columns",
+  "imagery": "the product built in hero, bento and pinned slots",
+  "photos": [],
+  "entry": "index.html",
+  "fingerprint": "Left-aligned|Two-column asymmetric|Hairline|Solid|Tightly cropped to the grid|Fade-up stagger",
+  "sections": [
+   "hero",
+   "bento",
+   "pinned",
+   "rows",
+   "close-band",
+   "footer"
+  ],
+  "signature": "LeadPilot inbox working a WhatsApp booking live in the hero",
+  "waived": [
+   "44c"
+  ],
+  "prompt": "LeadPilot CRM product-led Midnight redesign",
+  "date": "2026-12-09"
+ },
+ {
   "shape": "Feature Stack",
   "theme": "lumen",
   "axes": "dark/roman-serif/warm",

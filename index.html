@@ -3,205 +3,222 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>leadpilot crm: whatsapp ai agents with booking guardrails</title>
-  <meta name="description" content="LeadPilot CRM routes WhatsApp, Instagram, and Telegram leads to AI agents that verify calendar bookings, enforce guardrails, and update pipeline deals.">
+  <title>LeadPilot CRM: the CRM that answers WhatsApp for you</title>
+  <meta name="description" content="LeadPilot CRM puts AI agents on WhatsApp that qualify leads, book real calendar slots and move deals through your pipeline beside your team.">
   <script>document.documentElement.classList.add('js');</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Geist:wght@400;500&family=Geist+Mono:wght@400&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@100,400;100,500;125,300&display=swap">
   <link rel="stylesheet" href="./styles.css">
 </head>
-<body id="top">
-  <a class="skip" href="#main">skip to content</a>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
 
-  <header class="site-header">
-    <div class="container masthead">
+  <div class="banner"><div class="container"><a href="./architecture.html">Self-host or resell as SaaS.</a></div></div>
+  <header class="bar" data-bar>
+    <div class="container">
+      <a class="brand" href="./index.html" aria-label="LeadPilot CRM home">LeadPilot</a>
       <nav class="nav-links" aria-label="Primary">
-        <a href="./index.html" aria-current="page">overview</a>
-        <a href="./workflow.html">workflow</a>
-        <a href="./architecture.html">architecture</a>
-        <a href="./deploy.html">deploy</a>
+        <a href="./index.html" aria-current="page">Product</a>
+        <a href="./workflow.html">Workflow</a>
+        <a href="./architecture.html">Architecture</a>
+        <a href="./deploy.html">Deploy</a>
       </nav>
-      <a class="brand" href="./index.html" aria-label="LeadPilot CRM home">leadpilot crm</a>
-      <div class="masthead__actions">
-        <a class="btn btn--secondary" href="./deploy.html">start trial</a>
-      </div>
+      <a class="btn btn--secondary btn--sm" href="./deploy.html#trial">Start free trial</a>
     </div>
   </header>
 
   <main id="main">
-    <section class="hero--corridor" aria-labelledby="hero-title">
-      <div class="container corridor">
-        <h1 id="hero-title">whatsapp agents that <span class="verb">verify</span> before confirming.</h1>
-        <p class="lead">LeadPilot answers WhatsApp leads, verifies calendar slots, and updates crm_leads.</p>
-        <div class="hero__actions">
-          <a class="btn btn--primary" href="./deploy.html">start trial</a>
-          <a class="btn btn--secondary" href="./workflow.html">trace a turn</a>
-        </div>
-        <p class="hero__meta">next.js, supabase postgres rls, waha, redis, lgpd ready</p>
-      </div>
-    </section>
-
-    <section class="section" id="integration" aria-labelledby="integration-title">
-      <div class="container">
-        <div class="section-head section-head--split">
-          <div>
-            <h2 id="integration-title">every reply passes app guardrails</h2>
-            <p class="lead">The AI worker never messages customers directly; every outbound turn returns through app safety rules before WAHA sends.</p>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero__grid">
+        <div class="hero__copy settle">
+          <h1 id="hero-title">The CRM that answers WhatsApp for you.</h1>
+          <p class="lead">AI agents qualify leads, book real slots and move your deals.</p>
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="./deploy.html#trial">Start free trial</a>
+            <a class="btn btn--secondary" href="./workflow.html">Follow one message</a>
           </div>
-          <span class="live-tag"><span class="live-dot" aria-hidden="true"></span>guardrails active</span>
+          <p class="hero__terms">Your server or ours. Your Postgres, your data.</p>
         </div>
 
-        <div class="well blueprint path-diagram" data-slot="hero" data-kind="product" data-alt="LeadPilot CRM message path from WAHA webhook through worker and app guardrails">
-          <div class="path-row" data-keep>
-            <span class="path-label">manual inbox</span>
-            <div class="path-nodes">
-              <span class="node">whatsapp msg</span>
-              <span class="node-line"></span>
-              <span class="node">unread overnight</span>
-              <span class="node-line"></span>
-              <span class="node">unlogged notes</span>
-            </div>
-          </div>
-          <div class="path-row" data-keep>
-            <span class="path-label">leadpilot turn</span>
-            <div class="path-nodes">
-              <span class="node node--accent">waha hmac</span>
-              <span class="node-line node-line--accent"></span>
-              <span class="node node--accent">event_log</span>
-              <span class="node-line node-line--accent"></span>
-              <span class="node node--accent">rag + calendar</span>
-              <span class="node-line node-line--accent"></span>
-              <span class="node node--accent">24h + price guard</span>
-              <span class="node-line node-line--accent"></span>
-              <span class="node node--accent">crm_leads</span>
-            </div>
-          </div>
+        <div class="console" data-slot="hero" data-kind="product" data-alt="LeadPilot inbox with an AI agent booking an appointment on WhatsApp">
+          <aside class="console__side" data-keep>
+            <div class="console__side-head"><strong>Inbox</strong><span class="muted">WhatsApp</span></div>
+            <ul class="inbox">
+              <li class="is-open">
+                <div class="inbox__top"><span class="inbox__name">Example Clinic</span><span class="inbox__time">10:02</span></div>
+                <span class="inbox__line">Do you have tomorrow at 10?</span>
+                <span class="inbox__owner inbox__owner--ai">Sales agent</span>
+              </li>
+              <li>
+                <div class="inbox__top"><span class="inbox__name">Example Dental</span><span class="inbox__time">09:48</span></div>
+                <span class="inbox__line">What does whitening include?</span>
+                <span class="inbox__owner inbox__owner--ai">Support agent</span>
+              </li>
+              <li>
+                <div class="inbox__top"><span class="inbox__name">Example Studio</span><span class="inbox__time">09:31</span></div>
+                <span class="inbox__line">Can I talk to a person?</span>
+                <span class="inbox__owner">Ana, human</span>
+              </li>
+              <li>
+                <div class="inbox__top"><span class="inbox__name">Example Gym</span><span class="inbox__time">Yesterday</span></div>
+                <span class="inbox__line">stop</span>
+                <span class="inbox__owner">Opted out</span>
+              </li>
+            </ul>
+          </aside>
 
-          <div class="code-bar" data-keep>
-            <div class="seg" role="tablist" aria-label="Sample LeadPilot turn payload">
-              <button class="seg__btn" type="button" role="tab" aria-selected="true" aria-controls="panel-webhook" id="tab-webhook">waha webhook</button>
-              <button class="seg__btn" type="button" role="tab" aria-selected="false" aria-controls="panel-guard" id="tab-guard" tabindex="-1">guardrail check</button>
-            </div>
-            <a class="btn btn--secondary" href="./workflow.html">inspect all four stages</a>
-          </div>
-
-          <pre class="code-block" id="panel-webhook" role="tabpanel" aria-labelledby="tab-webhook" data-keep><code>POST /api/v1/webhooks/waha  hmac=verified  external_id=unique
-contact="Example Clinic"  text="Do you have an appointment tomorrow at 10:00?"
--> queued in event_log for published sales agent</code></pre>
-
-          <pre class="code-block" id="panel-guard" role="tabpanel" aria-labelledby="tab-guard" hidden data-keep><code>opt_out=false  whatsapp_24h_window=open  calendar_slot_saved=10:00
-reply="Tomorrow at 10:00 is reserved for you at Example Clinic."
--> crm_leads stage=Qualified  api_audit_log=written</code></pre>
-        </div>
-      </div>
-    </section>
-
-    <section class="section section--alt" id="features" aria-labelledby="features-title">
-      <div class="container">
-        <div class="section-head">
-          <h2 id="features-title">built for teams and resellers</h2>
-          <p class="lead">One codebase ships as a dedicated client VPS or a multi-tenant SaaS platform.</p>
-        </div>
-
-        <div class="pinned-layout">
-          <ol class="stage-list" aria-label="Core capabilities">
-            <li class="stage-item is-active" data-stage-item="1">
-              <h3><button class="stage-trigger" type="button" data-stage-btn="1" aria-pressed="true">1.0 pgvector knowledge</button></h3>
-              <p>Upload PDFs, FAQs, and catalogs; agents cite indexed excerpts instead of guessing.</p>
-            </li>
-            <li class="stage-item" data-stage-item="2">
-              <h3><button class="stage-trigger" type="button" data-stage-btn="2" aria-pressed="false">2.0 instant human handoff</button></h3>
-              <p>Opening a thread or hitting a keyword moves the chat to your team and silences AI.</p>
-            </li>
-            <li class="stage-item" data-stage-item="3">
-              <h3><button class="stage-trigger" type="button" data-stage-btn="3" aria-pressed="false">3.0 multi-tenant postgres rls</button></h3>
-              <p>Every table isolates by organization_id with LGPD export, anonymization, and audit logs.</p>
-            </li>
-          </ol>
-
-          <div class="pinned-visual">
-            <div class="well--elevated" data-slot="workflow" data-kind="product" data-alt="LeadPilot CRM capability inspector">
-              <div class="console-head" data-keep>
-                <span class="console-title" id="wf-stage-name">1.0 pgvector knowledge</span>
-                <span class="readout" id="wf-stage-service">worker + rag</span>
-              </div>
-              <dl class="console-rows" id="wf-stage-rows" data-keep>
-                <div class="console-rows__item">
-                  <dt>indexer</dt>
-                  <dd>rag-indexer worker</dd>
-                </div>
-                <div class="console-rows__item">
-                  <dt>embeddings</dt>
-                  <dd>openai or google</dd>
-                </div>
-                <div class="console-rows__item">
-                  <dt>memory</dt>
-                  <dd>save_lead_note + org rules</dd>
-                </div>
+          <div class="thread" data-keep>
+            <div class="thread__head"><strong>Example Clinic</strong><span class="muted">AI answering</span></div>
+            <div class="thread__body">
+              <p class="msg msg--in">Do you have an appointment tomorrow at 10:00?<span class="msg__meta">10:02</span></p>
+              <dl class="tools">
+                <div><dt>check_calendar</dt><dd>10:00 free</dd></div>
+                <div><dt>book_slot</dt><dd>Saved</dd></div>
+                <div><dt>Guardrails</dt><dd>Passed</dd></div>
               </dl>
-              <p class="console-note" id="wf-stage-note" data-keep>Long threads compact into running summaries to keep token spend predictable.</p>
+              <p class="msg msg--out">Yes. Tomorrow at 10:00 is booked for you.<span class="msg__meta">10:02, sent by Sales agent</span></p>
+            </div>
+            <div class="thread__deal">
+              <div><span>Deal stage</span><b>Qualified</b><div class="meter"><span style="width: 50%"></span></div></div>
+              <div><span>Pipeline</span><b>Appointments</b></div>
+              <div><span>Next step</span><b>Reminder</b></div>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="section" id="questions" aria-labelledby="questions-title">
+    <section class="section" aria-labelledby="bento-title">
       <div class="container">
         <div class="section-head">
-          <h2 id="questions-title">questions before deploying</h2>
-          <p class="lead">Straight answers from the LeadPilot architecture.</p>
+          <h2 id="bento-title">One workspace for every lead</h2>
+          <p class="lead">Your team and your agents work the same inbox, pipeline and calendar.</p>
         </div>
 
-        <div class="rows">
-          <div class="row">
-            <h3>which ai providers are supported?</h3>
-            <p>Anthropic, OpenAI, OpenRouter, or custom OpenAI-compatible endpoints, with per-company budget caps.</p>
-          </div>
-          <div class="row">
-            <h3>will whatsapp throttle outbound sends?</h3>
-            <p>WAHA and Redis enforce 1.2 s pacing, quiet hours, and warm-up limits on new numbers.</p>
-          </div>
-          <div class="row">
-            <h3>can we resell it as saas?</h3>
-            <p>Yes: /admin manages tenants, Stripe or Asaas billing, seat quotas, and per-company branding.</p>
-          </div>
-          <div class="row">
-            <h3>where do we explore the stack?</h3>
-            <p>Read the <a href="./architecture.html">architecture breakdown</a> or <a href="./deploy.html">boot it locally</a> in six steps.</p>
+        <div class="bento">
+          <article class="tile tile--8 tile--raised" data-slot="board" data-kind="product" data-alt="LeadPilot pipeline board with deals moved by AI agents">
+            <div class="board" data-keep>
+              <div class="board__col"><span>New <b>3</b></span>
+                <div class="card card--ai"><b>Example Clinic</b><small>Moved by agent</small></div>
+                <div class="card"><b>Example Bakery</b><small>Instagram</small></div>
+              </div>
+              <div class="board__col"><span>Qualified <b>2</b></span>
+                <div class="card card--ai"><b>Example Dental</b><small>Moved by agent</small></div>
+              </div>
+              <div class="board__col"><span>Proposal <b>1</b></span>
+                <div class="card"><b>Example Studio</b><small>Ana owns it</small></div>
+              </div>
+              <div class="board__col"><span>Won <b>1</b></span>
+                <div class="card"><b>Example Salon</b><small>Telegram</small></div>
+              </div>
+            </div>
+            <div data-keep>
+              <h3>Deals move as conversations do</h3>
+              <p>Agents move cards when a lead qualifies. Every move lands in the deal’s timeline.</p>
+            </div>
+          </article>
+
+          <article class="tile tile--4">
+            <ul class="checks">
+              <li><span>Contact said “stop”</span><b>Blocked</b></li>
+              <li class="is-blocked"><span>Unapproved discount</span><b>Blocked</b></li>
+              <li><span>Outside 24-hour window</span><b>Template only</b></li>
+              <li><span>“Confirmed” without a booking</span><b>Blocked</b></li>
+            </ul>
+            <div>
+              <h3>Nothing leaves unchecked</h3>
+              <p>The app checks every reply before WhatsApp sends it.</p>
+            </div>
+          </article>
+
+          <article class="tile tile--4">
+            <ol class="seq">
+              <li><span>Day 1</span>No reply after the quote</li>
+              <li><span>Day 2</span>Agent follows up</li>
+              <li><span>Day 5</span>Last touch, then closed</li>
+            </ol>
+            <div>
+              <h3>Follow-ups that stop on a reply</h3>
+              <p>Sequences built in a visual editor, ended the moment the lead answers.</p>
+            </div>
+          </article>
+
+          <article class="tile tile--8">
+            <div class="figures">
+              <div><span class="fig">1.2<small> s</small></span><p>Between messages, paced like a person</p></div>
+              <div><span class="fig">24<small> h</small></span><p>WhatsApp window, enforced on every reply</p></div>
+              <div><span class="fig">5<small> years</small></span><p>Audit log kept by default</p></div>
+              <div><span class="fig">4<small> roles</small></span><p>Viewer, agent, manager and admin</p></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--band" aria-labelledby="run-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="run-title">From message to booked deal</h2>
+          <p class="lead">Pick a stage to see what LeadPilot does with it.</p>
+        </div>
+        <div class="pinned">
+          <ol class="steps" aria-label="Stages of one message">
+            <li class="step is-active" data-step="1"><h3><button class="step-btn" type="button" data-step-btn="1" aria-pressed="true">1. The message lands</button></h3><p>The webhook is verified, duplicates dropped, opt-outs caught.</p></li>
+            <li class="step" data-step="2"><h3><button class="step-btn" type="button" data-step-btn="2" aria-pressed="false">2. The agent thinks</button></h3><p>History, deal facts and your documents go into the prompt.</p></li>
+            <li class="step" data-step="3"><h3><button class="step-btn" type="button" data-step-btn="3" aria-pressed="false">3. The reply is checked</button></h3><p>Promises, prices and the 24-hour window, before sending.</p></li>
+            <li class="step" data-step="4"><h3><button class="step-btn" type="button" data-step-btn="4" aria-pressed="false">4. The deal moves</button></h3><p>Stage, timeline and audit log update together.</p></li>
+          </ol>
+          <div class="pinned__visual">
+            <div class="inspector" data-slot="stage" data-kind="product" data-alt="LeadPilot stage inspector">
+              <div class="inspector__head" data-keep><span class="inspector__title" id="insp-title">The message lands</span><span class="inspector__svc" id="insp-svc">app and WAHA</span></div>
+              <dl class="rows-dl" id="insp-rows" data-keep>
+                <div><dt>Signature</dt><dd>HMAC verified</dd></div>
+                <div><dt>Duplicate</dt><dd>Dropped by external_id</dd></div>
+                <div><dt>Opt-out words</dt><dd>None found</dd></div>
+                <div><dt>Router</dt><dd>Sales agent</dd></div>
+              </dl>
+              <p class="inspector__note" id="insp-note" data-keep>If a teammate has taken the chat, the agent stays silent.</p>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="section section--alt" id="cli" aria-labelledby="cli-title">
+    <section class="section" aria-labelledby="faq-title">
       <div class="container">
-        <div class="section-head section-head--split">
-          <div>
-            <h2 id="cli-title">boot the stack locally</h2>
-            <p class="lead">Start local Supabase, install dependencies, and run Next.js beside the AI worker.</p>
-          </div>
-          <button class="btn btn--secondary" type="button" id="copy-cmd">copy commands</button>
+        <div class="section-head">
+          <h2 id="faq-title">Questions owners ask</h2>
+          <p class="lead">Answered from how LeadPilot is built.</p>
         </div>
+        <div class="rows">
+          <div class="row"><h3>Which AI models can it use?</h3><p>Anthropic, OpenAI, OpenRouter or any OpenAI-compatible endpoint, with a spending cap per company.</p></div>
+          <div class="row"><h3>When does a person take over?</h3><p>On words like “talk to a human”, a question the agent cannot solve, or a spent budget.</p></div>
+          <div class="row"><h3>Will WhatsApp ban our number?</h3><p>Sending is paced, paused at night and limited while a new number warms up.</p></div>
+          <div class="row"><h3>Can we sell it to our clients?</h3><p>Yes. Plans, Stripe or Asaas billing and per-company branding are built in.</p></div>
+        </div>
+      </div>
+    </section>
 
-        <pre class="code-block" id="code-local"><code>bash scripts/local-supabase.sh
-cp .env.example .env.local
-pnpm install &amp;&amp; pnpm dev
-pnpm worker</code></pre>
+    <section class="section section--band" aria-labelledby="close-title">
+      <div class="container close">
+        <h2 id="close-title">Put an agent on your WhatsApp today.</h2>
+        <div class="close__actions">
+          <a class="btn btn--primary" href="./deploy.html#trial">Start free trial</a>
+          <a class="btn btn--secondary" href="./deploy.html#commands">Run it yourself</a>
+        </div>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="container letter-close">
-      <div class="letter-close__signoff">leadpilot crm</div>
-      <nav class="footer-links" aria-label="Footer">
-        <a href="./index.html">overview</a>
-        <a href="./workflow.html">workflow</a>
-        <a href="./architecture.html">architecture</a>
-        <a href="./deploy.html">deploy</a>
-      </nav>
-      <p class="footer-meta">next.js, supabase postgres rls, waha, redis, caddy, lgpd ready</p>
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div><p class="footer__brand">LeadPilot</p><p class="muted">Sales CRM with AI agents on WhatsApp.</p></div>
+        <nav aria-label="Product"><h2>Product</h2><ul><li><a href="./index.html">Overview</a></li><li><a href="./workflow.html">Workflow</a></li></ul></nav>
+        <nav aria-label="Platform"><h2>Platform</h2><ul><li><a href="./architecture.html">Architecture</a></li><li><a href="./deploy.html">Deploy</a></li></ul></nav>
+        <nav aria-label="Start"><h2>Start</h2><ul><li><a href="./deploy.html#trial">Free trial</a></li><li><a href="./deploy.html#commands">Local setup</a></li></ul></nav>
+      </div>
+      <p class="footer__legal">LeadPilot CRM. Built on Next.js, Supabase and WAHA. LGPD ready.</p>
     </div>
   </footer>
 

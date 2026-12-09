@@ -1,17 +1,11 @@
 # LeadPilot CRM
 
-Multi-page marketing and architecture site for **LeadPilot CRM**, built from `leadpilot-guide.html` using the Hallmark design system (`Lumen` theme, `atmospheric` genre, `Feature Stack` shape).
+Multi-page product site for **LeadPilot CRM**, designed with the Hallmark **Midnight** theme (`atmospheric` genre, `Mona Sans` expanded 300 display, square-cut midnight surfaces, azure signal) and built for static Vercel hosting.
 
 ## Pages
 
-- `index.html` — Overview, blueprint message path (`waha -> event_log -> rag + calendar -> guardrails -> crm_leads`), core capabilities, FAQ, and local setup commands.
-- `workflow.html` — Four-stage message lifecycle (`1.0 ingest and route` through `4.0 pipeline and follow-up`), follow-up flows, Jev classifiers, and anti-ban pacing.
-- `architecture.html` — `docker-compose.prod.yml` services, single-server VPS vs. shared Postgres RLS SaaS comparison, and Stripe/Asaas billing engine.
-- `deploy.html` — Hosted workspace request form, local dev / production VPS CLI workbench, and verification suite reference.
-- `vercel.json` — Clean URL routing for static Vercel hosting.
-
-## Local preview
-
-```sh
-npx serve .
-```
+- `index.html` — Stage hero with live LeadPilot WhatsApp inbox & booking thread, Bento workspace (Kanban pipeline board, guardrails, follow-up sequence, technical figures), 4-stage interactive message inspector, owner FAQ rows, and closing CTA band.
+- `workflow.html` — Four-stage message trace (`The message lands` through `The deal moves`), follow-up flows, automation rules, and anti-ban pacing.
+- `architecture.html` — Docker Compose services table, single-server VPS vs. shared Postgres RLS SaaS switcher, and database isolation overview.
+- `deploy.html` — Hosted workspace request form (`data-endpoint=""`), laptop vs. production VPS CLI workbench, first-hour checklist, and test suite reference.
+- `vercel.json` — Clean URL routing for Vercel.
