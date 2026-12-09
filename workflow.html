@@ -3,143 +3,176 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Workflow: how LeadPilot handles one WhatsApp message</title>
-  <meta name="description" content="Follow one WhatsApp message through LeadPilot: verified, answered by an agent, checked by guardrails and logged on the deal.">
+  <title>Workflow — LeadPilot CRM message lifecycle &amp; guardrails</title>
+  <meta name="description" content="Follow one WhatsApp message through LeadPilot CRM: HMAC webhook, pgvector memory, app guardrails, and deal timeline updates.">
   <script>document.documentElement.classList.add('js');</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@100,400;100,500;125,300&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap">
   <link rel="stylesheet" href="./styles.css">
 </head>
-<body>
+<body id="top">
   <a class="skip" href="#main">Skip to content</a>
-  <div class="banner"><div class="container"><a href="./architecture.html">Self-host or resell as SaaS.</a></div></div>
-  <header class="bar" data-bar>
-    <div class="container">
-      <a class="brand" href="./index.html" aria-label="LeadPilot CRM home"><span class="brand__mark" aria-hidden="true"></span>LeadPilot</a>
-      <nav class="nav-links" aria-label="Primary">
-        <a href="./index.html">Product</a>
+
+  <header class="nav-float" data-nav-float data-theme="dark">
+    <nav class="nav-pill" aria-label="Primary">
+      <a class="brand" href="./index.html" aria-label="LeadPilot CRM home">
+        <span class="brand__icon" aria-hidden="true">L</span>
+        <span>LeadPilot</span>
+      </a>
+      <div class="nav-links">
+        <a href="./index.html">Overview</a>
         <a href="./workflow.html" aria-current="page">Workflow</a>
         <a href="./architecture.html">Architecture</a>
         <a href="./deploy.html">Deploy</a>
-      </nav>
-      <a class="btn btn--secondary btn--sm" href="./deploy.html#trial">Start free trial</a>
-    </div>
+      </div>
+      <a class="nav-cta" href="./deploy.html#trial">Start free trial</a>
+    </nav>
   </header>
 
   <main id="main">
-    <section class="hero hero--banner" aria-labelledby="wf-title">
-      <div class="container hero__inner settle">
-        <h1 id="wf-title">One message, from hello to booked.</h1>
-        <p class="lead">What happens in the two seconds after a customer writes.</p>
+    <section class="hero hero--sub" data-dark-zone aria-labelledby="wf-title">
+      <div class="container">
+        <div class="hero__stack">
+          <a class="announce-pill" href="./index.html">
+            <span class="announce-pill__dot" aria-hidden="true">●</span>
+            <span>End-to-end WhatsApp turn lifecycle</span>
+          </a>
+          <h1 id="wf-title">One message, from hello to booked</h1>
+          <p class="lead">Every inbound WhatsApp message flows through four logged stages before a single reply or deal update leaves the system.</p>
+        </div>
       </div>
     </section>
 
     <section class="section" aria-labelledby="stages-title">
       <div class="container">
-        <div class="pinned">
-          <div data-reveal>
-            <h2 id="stages-title">Four stages, all logged</h2>
-            <ol class="steps" aria-label="Stages of one message">
-              <li class="step is-active" data-step="1"><h3><button class="step-btn" type="button" data-step-btn="1" aria-pressed="true">1. The message lands</button></h3><p>Signed webhook, duplicate check, opt-out words.</p></li>
-              <li class="step" data-step="2"><h3><button class="step-btn" type="button" data-step-btn="2" aria-pressed="false">2. The agent thinks</button></h3><p>Persona, memory, deal facts and your documents.</p></li>
-              <li class="step" data-step="3"><h3><button class="step-btn" type="button" data-step-btn="3" aria-pressed="false">3. The reply is checked</button></h3><p>Opt-outs, the 24-hour window, prices, promises.</p></li>
-              <li class="step" data-step="4"><h3><button class="step-btn" type="button" data-step-btn="4" aria-pressed="false">4. The deal moves</button></h3><p>Stage, timeline and audit log in one write.</p></li>
-            </ol>
-          </div>
-          <div class="pinned__visual" data-reveal style="--d: 1">
-            <div class="inspector" data-sheen data-slot="stage" data-kind="product" data-alt="LeadPilot stage inspector">
-              <div class="inspector__head" data-keep><span class="inspector__title" id="insp-title">The message lands</span><span class="inspector__svc" id="insp-svc">app and WAHA</span></div>
-              <dl class="rows-dl" id="insp-rows" data-keep>
-                <div><dt>Signature</dt><dd>HMAC verified</dd></div>
-                <div><dt>Duplicate</dt><dd>Dropped by external_id</dd></div>
-                <div><dt>Opt-out words</dt><dd>None found</dd></div>
-                <div><dt>Router</dt><dd>Sales agent</dd></div>
-              </dl>
-              <p class="inspector__note" id="insp-note" data-keep>If a teammate has taken the chat, the agent stays silent.</p>
+        <div class="section__head" data-reveal>
+          <h2 id="stages-title">Four stages, all audited</h2>
+          <p>Select any stage to inspect the exact worker, database table, and safety rule that runs.</p>
+        </div>
+
+        <div class="stage-grid">
+          <ol class="stage-list" aria-label="Message stages" data-reveal>
+            <li class="stage-item is-active" data-stage-item="1">
+              <button class="stage-btn" type="button" data-stage-btn="1" aria-pressed="true">1. The message lands</button>
+              <p>WAHA webhook verifies HMAC, drops duplicate external_id rows, detects opt-outs, and queues event_log.</p>
+            </li>
+            <li class="stage-item" data-stage-item="2">
+              <button class="stage-btn" type="button" data-stage-btn="2" aria-pressed="false">2. The agent reasons</button>
+              <p>Worker loads agent persona, pgvector excerpts, lead memory, and runs calendar or catalog tools.</p>
+            </li>
+            <li class="stage-item" data-stage-item="3">
+              <button class="stage-btn" type="button" data-stage-btn="3" aria-pressed="false">3. Guardrails verify</button>
+              <p>App checks opt-out flags, WhatsApp 24-hour window, price rules, and real booking writes before send.</p>
+            </li>
+            <li class="stage-item" data-stage-item="4">
+              <button class="stage-btn" type="button" data-stage-btn="4" aria-pressed="false">4. Deal &amp; follow-up</button>
+              <p>Deal moves in crm_leads, timeline &amp; api_audit_log write, and follow-up flows schedule reminders.</p>
+            </li>
+          </ol>
+
+          <div class="stage-sticky" data-reveal style="--d: 1">
+            <div class="feature-stage feature-stage--espresso" style="min-height: 360px;">
+              <span class="crosshair crosshair--tl">+</span><span class="crosshair crosshair--tr">+</span>
+              <span class="crosshair crosshair--bl">+</span><span class="crosshair crosshair--br">+</span>
+              <div class="stage-widget stage-widget--dark">
+                <div style="display:flex; justify-content:space-between; align-items:baseline; gap:12px; padding-bottom:10px; border-bottom:1px solid var(--border-dark);">
+                  <strong id="insp-title" style="font-size:16px;">1. The message lands</strong>
+                  <span id="insp-svc" class="mono-chip" style="background:rgba(255,255,255,0.1); color:#fff;">app + waha</span>
+                </div>
+                <div id="insp-rows">
+                  <div class="check-row"><span>Signature</span><b>HMAC verified</b></div>
+                  <div class="check-row"><span>Deduplication</span><b>Unique external_id</b></div>
+                  <div class="check-row"><span>Opt-out check</span><b>No stop keyword</b></div>
+                  <div class="check-row"><span>Router</span><b>Published sales agent</b></div>
+                </div>
+                <p id="insp-note" style="font-size:13px; color:var(--ink-on-dark-muted); padding-top:6px;">If a human teammate opened or replied to the thread, the AI stays silent.</p>
+              </div>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="section section--band" aria-labelledby="auto-title">
+    <section class="section" style="padding-top: 0;" aria-labelledby="auto-title">
       <div class="container">
-        <div class="section-head" data-reveal>
-          <h2 id="auto-title">What runs without anyone typing</h2>
-          <p class="lead">Follow-ups, rules and campaigns share the same safety limits.</p>
+        <div class="section__head" data-reveal>
+          <h2 id="auto-title">Automations &amp; anti-ban protection</h2>
+          <p>Everything that runs on its own shares the same pacing and safety boundaries.</p>
         </div>
-        <div class="rows" data-reveal style="--d: 1">
-          <div class="row"><h3>Follow-up flows</h3><p>Waits, messages and conditions in a visual editor. A reply hands the lead back to the agent.</p></div>
-          <div class="row"><h3>Automation rules</h3><p>When a deal moves or a form arrives: tag, notify the team, or call a webhook.</p></div>
-          <div class="row"><h3>Campaigns and prospecting</h3><p>Broadcast to a filtered audience, or find businesses on the map.</p></div>
-          <div class="row"><h3>Anti-ban pacing</h3><p>About one message every 1.2 s, nothing at night, warm-up limits on new numbers.</p></div>
+        <div class="faq-card" data-reveal>
+          <div class="faq-item">
+            <h3>Visual follow-up flows</h3>
+            <p>Drag-and-drop waits, fixed or AI messages, conditions, and reply classification. Any reply hands the conversation straight back to the agent.</p>
+          </div>
+          <div class="faq-item">
+            <h3>Event automation rules</h3>
+            <p>Trigger tags, team notifications, or outbound webhooks whenever a deal changes stage or a lead submits a form.</p>
+          </div>
+          <div class="faq-item">
+            <h3>Supporting Jev classifiers</h3>
+            <p>Smaller background AI calls handle mood, intent, stage suggestions, and audio transcription on cheaper models.</p>
+          </div>
+          <div class="faq-item">
+            <h3>Human-like send pacing</h3>
+            <p>Redis rate limits space sends near 1.2 s, respect quiet night hours, and apply warm-up caps to new WhatsApp numbers.</p>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="section" aria-labelledby="close-title">
-      <div class="container close" data-reveal>
-        <h2 id="close-title">See it answer your own number.</h2>
-        <div class="close__actions">
-          <a class="btn btn--primary" href="./deploy.html#trial">Start free trial</a>
-          <a class="btn btn--secondary" href="./architecture.html">How it is built</a>
+    <section class="bridge" data-dark-zone aria-labelledby="bridge-title">
+      <div class="container" data-reveal>
+        <h2 id="bridge-title">See the full Docker stack.</h2>
+        <p>Inspect every container, Postgres RLS policy, and SaaS billing model behind LeadPilot.</p>
+        <div class="bridge__actions">
+          <a class="btn btn--white" href="./architecture.html">Explore architecture →</a>
+          <a class="btn btn--ghost-dark" href="./deploy.html#trial">Start free trial</a>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="footer">
+  <footer class="footer" data-dark-zone>
     <div class="container">
       <div class="footer__top">
-        <div class="footer__brand-col">
-          <a class="footer__brand" href="./index.html"><span class="brand__mark" aria-hidden="true"></span>LeadPilot CRM</a>
-          <p class="footer__tagline">WhatsApp, Instagram and Telegram AI sales CRM with guardrails, Postgres RLS isolation and self-hosted or SaaS deployment.</p>
-          <span class="footer__status"><span class="pulse-dot" aria-hidden="true"></span>All services operational</span>
+        <div class="footer__lead">
+          <h2>Run LeadPilot CRM</h2>
+          <p>Next.js, Supabase Postgres RLS, WAHA, Redis, and Caddy. Self-hosted or shared SaaS.</p>
+          <div class="cli-pill cli-pill--light">
+            <span class="cli-pill__prompt">$</span>
+            <span>bash scripts/local-supabase.sh</span>
+            <button class="cli-copy-btn" type="button" data-copy-text="bash scripts/local-supabase.sh">Copy</button>
+          </div>
         </div>
         <nav class="footer__col" aria-label="Product">
-          <h2>Product</h2>
+          <h3>Product</h3>
           <ul>
             <li><a href="./index.html">Overview</a></li>
             <li><a href="./workflow.html">Message workflow</a></li>
-            <li><a href="./workflow.html#auto-title">Follow-up flows</a></li>
-          </ul>
-        </nav>
-        <nav class="footer__col" aria-label="Architecture">
-          <h2>Architecture</h2>
-          <ul>
-            <li><a href="./architecture.html">Docker stack</a></li>
-            <li><a href="./architecture.html#models-title">VPS vs SaaS</a></li>
-            <li><a href="./architecture.html#svc-title">Postgres RLS</a></li>
-          </ul>
-        </nav>
-        <nav class="footer__col" aria-label="Deploy">
-          <h2>Deploy</h2>
-          <ul>
-            <li><a href="./deploy.html#trial">Hosted trial</a></li>
-            <li><a href="./deploy.html#commands">Local setup</a></li>
-            <li><a href="./deploy.html#checks-title">Test suite</a></li>
+            <li><a href="./architecture.html">Architecture</a></li>
+            <li><a href="./deploy.html">Deploy &amp; trial</a></li>
           </ul>
         </nav>
         <nav class="footer__col" aria-label="Resources">
-          <h2>Resources</h2>
+          <h3>Project</h3>
           <ul>
-            <li><a href="https://github.com/PradeepSomannavar/leadpilot-crm" target="_blank" rel="noopener noreferrer">GitHub repo</a></li>
-            <li><a href="./deploy.html#first-title">First hour guide</a></li>
+            <li><a href="https://github.com/PradeepSomannavar/leadpilot-crm" target="_blank" rel="noopener noreferrer">GitHub repository</a></li>
+            <li><a href="./architecture.html#models">VPS vs Shared SaaS</a></li>
+            <li><a href="./deploy.html#commands">Local CLI setup</a></li>
+            <li><a href="./deploy.html#checks">Verification suite</a></li>
           </ul>
         </nav>
       </div>
-      <div class="footer__bottom">
-        <span>LeadPilot CRM. Built for self-hosted teams and SaaS resellers.</span>
-        <div class="footer__stack">
-          <span class="footer__pill">Next.js</span>
-          <span class="footer__pill">Supabase RLS</span>
-          <span class="footer__pill">WAHA</span>
-          <span class="footer__pill">LGPD Ready</span>
-        </div>
+      <div class="footer__meta">
+        <span>Built on Next.js, Supabase Postgres RLS, WAHA, and Redis. LGPD ready.</span>
+        <span><a href="https://github.com/PradeepSomannavar/leadpilot-crm" target="_blank" rel="noopener noreferrer">PradeepSomannavar/leadpilot-crm</a></span>
       </div>
-      <div class="footer__watermark" aria-hidden="true">LeadPilot</div>
+    </div>
+    <div class="footer__finale">
+      <a class="footer__wordmark" href="#top" aria-label="Back to top">LeadPilot</a>
     </div>
   </footer>
+
   <script src="./app.js" defer></script>
 </body>
 </html>
