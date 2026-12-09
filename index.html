@@ -3,378 +3,373 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>LeadPilot CRM — WhatsApp AI sales CRM with verified bookings</title>
+  <title>LeadPilot CRM — WhatsApp AI sales CRM</title>
   <meta name="description" content="LeadPilot CRM puts AI agents on WhatsApp, Instagram, and Telegram that qualify leads, verify calendar bookings, enforce guardrails, and move deals beside your team.">
   <script>document.documentElement.classList.add('js');</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+  <link rel="icon" type="image/jpeg" href="./assets/leadpilot-logo.jpg">
   <link rel="stylesheet" href="./styles.css">
 </head>
 <body id="top">
   <a class="skip" href="#main">Skip to content</a>
 
-  <header class="nav-float" data-nav-float data-theme="dark">
-    <nav class="nav-pill" aria-label="Primary">
+  <header class="topbar">
+    <div class="topbar__inner">
       <a class="brand" href="./index.html" aria-label="LeadPilot CRM home">
-        <span class="brand__icon" aria-hidden="true">L</span>
+        <img class="brand__logo" src="./assets/leadpilot-logo.jpg" width="22" height="22" alt="">
         <span>LeadPilot</span>
       </a>
-      <div class="nav-links">
+      <nav class="nav-links" aria-label="Primary">
         <a href="./index.html" aria-current="page">Overview</a>
         <a href="./workflow.html">Workflow</a>
         <a href="./architecture.html">Architecture</a>
         <a href="./deploy.html">Deploy</a>
+      </nav>
+      <div class="nav-right">
+        <button class="cmd-trigger" type="button" data-cmd-open aria-label="Open command menu">
+          <span>Jump to…</span>
+          <kbd class="kbd">⌘K</kbd>
+        </button>
+        <a class="icon-link" href="https://github.com/PradeepSomannavar/leadpilot" target="_blank" rel="noopener noreferrer" aria-label="LeadPilot GitHub repository">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"/></svg>
+        </a>
+        <a class="btn btn--primary btn--sm" href="./deploy.html#trial">Start free trial</a>
       </div>
-      <a class="nav-cta" href="./deploy.html#trial">Start free trial</a>
-    </nav>
+    </div>
   </header>
 
-  <main id="main">
-    <section class="hero" data-dark-zone aria-labelledby="hero-title">
-      <div class="container">
-        <div class="hero__stack">
-          <a class="announce-pill" href="./architecture.html">
-            <span class="announce-pill__dot" aria-hidden="true">●</span>
-            <span>Self-hosted VPS &amp; multi-tenant Postgres RLS →</span>
+  <main id="main" class="frame">
+    <!-- Hero + Flush Embedded 3-Pane Workspace -->
+    <section class="hero-sec" aria-labelledby="hero-title">
+      <div class="hero-pad">
+        <h1 id="hero-title">WhatsApp AI agents that close verified deals.</h1>
+        <div class="hero-sub">
+          <p>LeadPilot answers customers on WhatsApp, checks calendar availability against app guardrails, and updates your deal pipeline beside your human team.</p>
+          <div class="hero-actions">
+            <a class="btn btn--primary" href="./deploy.html#trial">Start free trial</a>
+            <a class="btn btn--secondary" href="#pipeline">Inspect architecture</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="workspace" aria-label="Interactive LeadPilot CRM simulator">
+        <div class="ws-bar">
+          <div class="ws-bar__left"><span class="dot dot--pulse" aria-hidden="true"></span><span>LeadPilot Inbox · WAHA connected</span></div>
+          <span>Click any lead or type a message below to test guardrails</span>
+        </div>
+
+        <div class="crm-grid">
+          <aside class="crm-rail">
+            <div class="rail-head"><span>Conversations</span><span>4</span></div>
+            <button class="lead-btn" type="button" data-thread="verde" aria-selected="true">
+              <span class="avatar">VD</span>
+              <span class="lead-meta">
+                <span class="lead-top"><span class="lead-name">Verde Dermatology</span><span class="lead-time">10:02</span></span>
+                <span class="lead-preview">Do you have tomorrow at 10?</span>
+              </span>
+            </button>
+            <button class="lead-btn" type="button" data-thread="kova" aria-selected="false">
+              <span class="avatar">KD</span>
+              <span class="lead-meta">
+                <span class="lead-top"><span class="lead-name">Kova Dental</span><span class="lead-time">09:48</span></span>
+                <span class="lead-preview">What does whitening include?</span>
+              </span>
+            </button>
+            <button class="lead-btn" type="button" data-thread="norte" aria-selected="false">
+              <span class="avatar">NS</span>
+              <span class="lead-meta">
+                <span class="lead-top"><span class="lead-name">Norte Studio</span><span class="lead-time">09:31</span></span>
+                <span class="lead-preview">Can I speak with a person?</span>
+              </span>
+            </button>
+            <button class="lead-btn" type="button" data-thread="luma" aria-selected="false">
+              <span class="avatar">LP</span>
+              <span class="lead-meta">
+                <span class="lead-top"><span class="lead-name">Luma Pilates</span><span class="lead-time">Yesterday</span></span>
+                <span class="lead-preview">stop</span>
+              </span>
+            </button>
+          </aside>
+
+          <div class="crm-chat">
+            <div class="chat-head">
+              <div><strong id="thread-title">Verde Dermatology</strong><span id="thread-sub">+55 11 99000-0142</span></div>
+              <span class="status-tag" id="thread-badge"><span class="dot" aria-hidden="true"></span>AI answering</span>
+            </div>
+
+            <div class="chat-body" id="thread-body" aria-live="polite">
+              <div class="msg msg--in">
+                Do you have an appointment tomorrow at 10:00?
+                <div class="msg__foot">10:02</div>
+              </div>
+              <div class="msg msg--out">
+                Yes. Tomorrow at 10:00 is reserved for you at Verde Dermatology.
+                <div class="booking-embed">
+                  <div><b>Consultation · Tomorrow 10:00</b><span>book_slot #408 · calendar synced</span></div>
+                  <span>Saved</span>
+                </div>
+                <div class="msg__foot"><span>10:02 · Sales agent</span><span>✓✓</span></div>
+              </div>
+            </div>
+
+            <div class="chat-composer">
+              <div class="prompt-row">
+                <button class="prompt-chip" type="button" data-sim-prompt="Book tomorrow at 11:00">Book 11:00</button>
+                <button class="prompt-chip" type="button" data-sim-prompt="Can I get 40% off today?">Ask 40% discount</button>
+                <button class="prompt-chip" type="button" data-sim-prompt="Let me talk to a human">Request human</button>
+              </div>
+              <form class="composer-form" id="sim-composer">
+                <input id="sim-input" type="text" placeholder="Type a customer message (try 'discount', 'human', or 'book')…" aria-label="Simulate customer message">
+                <button class="btn btn--primary btn--sm" type="submit">Send</button>
+              </form>
+            </div>
+          </div>
+
+          <aside class="crm-inspect">
+            <div class="inspect-sec">
+              <h3>Tool &amp; guardrail trace</h3>
+              <div class="trace-list" id="trace-list">
+                <div class="trace-row"><span>check_calendar</span><b>10:00 free</b></div>
+                <div class="trace-row"><span>book_slot</span><b>Saved #408</b></div>
+                <div class="trace-row"><span>24h_window</span><b>Open</b></div>
+                <div class="trace-row"><span>guardrails</span><b>Passed</b></div>
+              </div>
+            </div>
+            <div class="inspect-sec">
+              <h3>Pipeline (crm_leads)</h3>
+              <div class="trace-row"><span>Stage</span><b id="deal-stage">Qualified</b></div>
+              <div class="meter"><i id="deal-meter" style="width: 64%"></i></div>
+              <div class="trace-row"><span>Pipeline</span><b id="deal-pipeline">Appointments</b></div>
+              <div class="trace-row"><span>Next step</span><b id="deal-next">24h reminder</b></div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Flush 4-Column Architectural Metrics -->
+    <section class="band crosshair" aria-label="Core architecture metrics">
+      <div class="metrics-grid" data-reveal>
+        <div class="metric-cell" data-sheen><strong>1.2 s</strong><span>Outbound send pacing enforced via Redis</span></div>
+        <div class="metric-cell" data-sheen><strong>24 h</strong><span>WhatsApp customer window verified per turn</span></div>
+        <div class="metric-cell" data-sheen><strong>~160</strong><span>Postgres tables in one baseline.sql schema</span></div>
+        <div class="metric-cell" data-sheen><strong>5 yrs</strong><span>Append-only api_audit_log retention</span></div>
+      </div>
+    </section>
+
+    <!-- Interactive 5-Stage Message Pipeline -->
+    <section class="band crosshair" id="pipeline" aria-labelledby="pipe-head">
+      <div class="band-pad" style="padding-bottom: 32px;">
+        <div class="band-head" style="margin-bottom: 0;" data-reveal>
+          <h2 id="pipe-head">Every message, audited end to end.</h2>
+          <p>Background workers never talk to WhatsApp directly. Select any stage to inspect the exact query or safety check executed.</p>
+        </div>
+      </div>
+
+      <div class="sig-tabs" role="group" aria-label="Message pipeline stages">
+        <button class="sig-node" type="button" data-sig="1" aria-pressed="true"><span class="sig-node__num">01</span><b>WAHA Webhook</b><span>HMAC &amp; dedupe</span></button>
+        <button class="sig-node" type="button" data-sig="2" aria-pressed="false"><span class="sig-node__num">02</span><b>Agent Router</b><span>Human takeover</span></button>
+        <button class="sig-node" type="button" data-sig="3" aria-pressed="false"><span class="sig-node__num">03</span><b>Worker + RAG</b><span>pgvector &amp; tools</span></button>
+        <button class="sig-node" type="button" data-sig="4" aria-pressed="false"><span class="sig-node__num">04</span><b>App Guardrails</b><span>24h &amp; price rules</span></button>
+        <button class="sig-node" type="button" data-sig="5" aria-pressed="false"><span class="sig-node__num">05</span><b>CRM &amp; Audit</b><span>crm_leads updated</span></button>
+      </div>
+
+      <div class="payload-row">
+        <div>
+          <h3 id="sig-title" style="font-size: 16px; margin-bottom: 6px;">WAHA WhatsApp Webhook</h3>
+          <p id="sig-desc" style="font-size: 13.5px; color: var(--ink-1);">Verifies HMAC signature, deduplicates external_id, and saves contact + message to Postgres.</p>
+        </div>
+        <pre class="payload-code" id="sig-code">POST /api/v1/webhooks/waha
+{ "external_id": "wamid.9482", "from": "+5511990000142", "hmac": "verified" }</pre>
+      </div>
+    </section>
+
+    <!-- 2-Column Structural Split: Guardrails Switchboard + Knowledge RAG -->
+    <section class="band" aria-labelledby="guard-head">
+      <div class="grid-2">
+        <div class="cell" data-reveal>
+          <div>
+            <h3 id="guard-head">Guardrails you can test live</h3>
+            <p style="margin-top: 6px; color: var(--ink-1); font-size: 14px;">Toggle outbound safety checks to see how unapproved promises or unverified bookings are intercepted.</p>
+          </div>
+          <div class="switch-list">
+            <button class="switch-row" type="button" data-guard-toggle="discount" aria-pressed="true">
+              <div><b>Block unapproved discounts</b><small>Rejects custom price offers not in catalog</small></div>
+              <span class="toggle" aria-hidden="true"></span>
+            </button>
+            <button class="switch-row" type="button" data-guard-toggle="booking" aria-pressed="true">
+              <div><b>Require calendar tool write</b><small>Blocks “confirmed” unless book_slot succeeded</small></div>
+              <span class="toggle" aria-hidden="true"></span>
+            </button>
+            <button class="switch-row" type="button" data-guard-toggle="handoff" aria-pressed="true">
+              <div><b>Silence AI on human reply</b><small>Instant takeover when a teammate joins</small></div>
+              <span class="toggle" aria-hidden="true"></span>
+            </button>
+          </div>
+        </div>
+
+        <div class="cell" data-reveal>
+          <div>
+            <h3>Live outbound gate &amp; RAG memory</h3>
+            <p style="margin-top: 6px; color: var(--ink-1); font-size: 14px;">Grounded in pgvector catalog excerpts, persistent lead memory, and isolated draft vs. published agent versions.</p>
+          </div>
+          <div class="gate-box">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <strong style="font-size:13px;">Evaluation result</strong>
+              <span class="status-tag" id="guard-live-status"><span class="dot dot--err" aria-hidden="true"></span>Blocked by price guard</span>
+            </div>
+            <p id="guard-live-out" style="color: var(--ink-1); font-size: 13.5px;">Draft “Sure, 35% off today!” intercepted before WAHA send. Routed to manager approval.</p>
+          </div>
+          <div class="trace-list">
+            <div class="trace-row"><span>rag_indexer</span><b>pgvector · PDF, FAQ &amp; catalog</b></div>
+            <div class="trace-row"><span>lead_memory</span><b>save_lead_note active</b></div>
+            <div class="trace-row"><span>agent_versions</span><b>Published v4 (Draft isolated)</b></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Flush Interactive Kanban -->
+    <section class="band" aria-labelledby="kanban-head">
+      <div class="band-pad" style="padding-bottom: 28px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:end; gap:16px;">
+        <div>
+          <h2 id="kanban-head" style="font-size: clamp(1.6rem, 3vw, 2.2rem); margin-bottom: 6px;">Deals advance as chats qualify.</h2>
+          <p style="color: var(--ink-1); font-size: 14.5px;">Agents reorder crm_leads using decimal position_in_stage while follow-up sequences stop on reply.</p>
+        </div>
+        <button class="btn btn--secondary btn--sm" type="button" id="sim-qualify">Simulate AI qualify</button>
+      </div>
+      <div class="kanban">
+        <div class="k-col" id="col-new">
+          <div class="k-col__title"><span>New</span><b id="count-new">3</b></div>
+          <div class="k-card k-card--em"><b>Verde Dermatology</b><small>WhatsApp · AI</small></div>
+          <div class="k-card" id="card-atlas"><b>Atlas Ortho</b><small>Instagram · New</small></div>
+        </div>
+        <div class="k-col" id="col-qualified">
+          <div class="k-col__title"><span>Qualified</span><b id="count-qualified">2</b></div>
+          <div class="k-card k-card--em"><b>Kova Dental</b><small>Booked 10:00</small></div>
+        </div>
+        <div class="k-col">
+          <div class="k-col__title"><span>Proposal</span><b>1</b></div>
+          <div class="k-card"><b>Norte Studio</b><small>Ana · Human</small></div>
+        </div>
+        <div class="k-col">
+          <div class="k-col__title"><span>Won</span><b>1</b></div>
+          <div class="k-card"><b>Solis Aesthetics</b><small>Telegram</small></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Infrastructure & Multi-Tenancy Strip -->
+    <section class="band" aria-labelledby="infra-head">
+      <div class="infra-img-wrap">
+        <img src="./assets/server-aisle.jpg" width="1600" height="900" alt="Symmetrical matte-black server racks">
+      </div>
+      <div class="infra-bar">
+        <div>
+          <h2 id="infra-head" style="font-size: 22px; margin-bottom: 4px;">Dedicated VPS or Shared Postgres RLS SaaS</h2>
+          <p style="color: var(--ink-1); font-size: 13.5px;">docker-compose.prod.yml · Next.js, Worker, Scheduler, WAHA, Redis, Caddy, Supabase</p>
+        </div>
+        <div class="seg-tabs" role="tablist" aria-label="Deployment model">
+          <button class="seg-tab" type="button" role="tab" aria-selected="true" aria-controls="m-vps" id="t-vps">Single-server VPS</button>
+          <button class="seg-tab" type="button" role="tab" aria-selected="false" aria-controls="m-saas" id="t-saas" tabindex="-1">Shared SaaS</button>
+        </div>
+      </div>
+      <div class="grid-3" id="m-vps" role="tabpanel" aria-labelledby="t-vps">
+        <div class="cell"><h3>Dedicated server &amp; DB</h3><p>Run install.sh on a client VPS so every conversation, file, and Postgres row stays private.</p></div>
+        <div class="cell"><h3>One-command lifecycle</h3><p>Manage upgrades and daily database backups per server with update.sh, backup.sh, and restore.sh.</p></div>
+        <div class="cell"><h3>Optional AI voice calls</h3><p>Enable wacalls, asterisk, and voice-agent containers alongside WhatsApp, Instagram, and Telegram.</p></div>
+      </div>
+      <div class="grid-3" id="m-saas" role="tabpanel" aria-labelledby="t-saas" hidden>
+        <div class="cell"><h3>Postgres RLS isolation</h3><p>fn_user_org_ids() enforces strict tenant boundaries across ~160 tables with LGPD reports.</p></div>
+        <div class="cell"><h3>Stripe &amp; Asaas billing</h3><p>Seat, channel, and AI spending caps per plan with free trials, self sign-up, and dunning.</p></div>
+        <div class="cell"><h3>Platform /admin panel</h3><p>Per-company branding, shared or tenant AI keys, and time-limited logged support access.</p></div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="band" aria-labelledby="faq-head">
+      <div class="band-pad" style="padding-bottom: 24px;">
+        <h2 id="faq-head" style="font-size: 22px;">Questions</h2>
+      </div>
+      <details class="faq-acc" open>
+        <summary>Which AI models can we connect?</summary>
+        <p>Anthropic, OpenAI, OpenRouter, or any custom OpenAI-compatible endpoint. Keys store encrypted per company with a hard monthly spending cap in AI Usage.</p>
+      </details>
+      <details class="faq-acc">
+        <summary>When does a human take over a conversation?</summary>
+        <p>On keywords like “talk to a human”, a request the AI cannot solve, a reached budget cap, or whenever a teammate opens and replies to the thread.</p>
+      </details>
+      <details class="faq-acc">
+        <summary>Will WhatsApp ban our business number?</summary>
+        <p>WAHA and Redis enforce human-like pacing (~1.2 s interval), quiet hours at night, and warm-up limits for newly connected numbers.</p>
+      </details>
+      <details class="faq-acc">
+        <summary>Can we test prompt edits before live customers see them?</summary>
+        <p>Yes. Every agent maintains draft and published versions. Test drafts with the built-in Test button; live customers only ever talk to the published version.</p>
+      </details>
+    </section>
+
+    <!-- Modern Architectural Footer -->
+    <footer class="site-footer crosshair">
+      <div class="footer-bar">
+        <span class="footer-status"><span class="dot dot--pulse" aria-hidden="true"></span>All services operational · Next.js · WAHA · Redis</span>
+        <div class="footer-cmd" data-sheen>
+          <span>$</span>
+          <code>bash hostgator-setup-kit/install.sh</code>
+          <button type="button" data-copy data-copy-text="bash hostgator-setup-kit/install.sh">Copy</button>
+        </div>
+      </div>
+      <div class="footer-grid">
+        <div class="footer-brand-col">
+          <a class="brand" href="./index.html">
+            <img class="brand__logo brand__logo--lg" src="./assets/leadpilot-logo.jpg" width="26" height="26" alt="">
+            <span>LeadPilot CRM</span>
           </a>
-          <h1 id="hero-title">The WhatsApp AI CRM that books real deals</h1>
-          <p class="lead">AI agents answer leads on WhatsApp, verify calendar slots against app guardrails, and move pipeline deals beside your human team.</p>
-          <div class="hero__cta-row">
-            <div class="cli-pill">
-              <span class="cli-pill__prompt">$</span>
-              <span>bash scripts/local-supabase.sh</span>
-              <button class="cli-copy-btn" type="button" data-copy-text="bash scripts/local-supabase.sh">Copy</button>
-            </div>
-            <a class="btn btn--white" href="./deploy.html#trial">Start free trial →</a>
+          <p class="footer-desc">WhatsApp, Instagram, and Telegram AI sales CRM with verified calendar bookings, app guardrails, and Postgres RLS isolation.</p>
+          <div class="footer-actions">
+            <a class="icon-link" href="https://github.com/PradeepSomannavar/leadpilot" target="_blank" rel="noopener noreferrer" aria-label="GitHub repository">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"/></svg>
+            </a>
+            <button class="cmd-trigger" type="button" data-cmd-open><span>Command menu</span><kbd class="kbd">⌘K</kbd></button>
           </div>
         </div>
-
-        <div class="showcase-wrap">
-          <div class="hero-tabs" role="tablist" aria-label="LeadPilot workspace preview">
-            <button class="hero-tab" type="button" role="tab" aria-selected="true" aria-controls="show-inbox" id="tab-inbox">Inbox &amp; AI</button>
-            <button class="hero-tab" type="button" role="tab" aria-selected="false" aria-controls="show-pipeline" id="tab-pipeline" tabindex="-1">Pipeline</button>
-            <button class="hero-tab" type="button" role="tab" aria-selected="false" aria-controls="show-guardrails" id="tab-guardrails" tabindex="-1">Guardrails</button>
-          </div>
-
-          <div class="showcase-frame">
-            <div class="showcase-inner">
-              <!-- Panel 1: Interactive Inbox -->
-              <div class="app-console" id="show-inbox" role="tabpanel" aria-labelledby="tab-inbox">
-                <aside class="app-side">
-                  <div class="app-side__head">
-                    <strong>WhatsApp Inbox</strong>
-                    <span class="mono-chip">WAHA</span>
-                  </div>
-                  <ul class="app-list" role="listbox" aria-label="Sample conversations">
-                    <li>
-                      <button class="lead-btn" type="button" data-thread="clinic" aria-selected="true">
-                        <div class="lead-btn__top"><span class="lead-btn__name">Example Clinic</span><span class="lead-btn__time">10:02</span></div>
-                        <span class="lead-btn__msg">Do you have tomorrow at 10?</span>
-                        <span class="tag-pill tag-pill--sage">Sales agent</span>
-                      </button>
-                    </li>
-                    <li>
-                      <button class="lead-btn" type="button" data-thread="dental" aria-selected="false">
-                        <div class="lead-btn__top"><span class="lead-btn__name">Example Dental</span><span class="lead-btn__time">09:48</span></div>
-                        <span class="lead-btn__msg">What does whitening include?</span>
-                        <span class="tag-pill tag-pill--sage">Support agent</span>
-                      </button>
-                    </li>
-                    <li>
-                      <button class="lead-btn" type="button" data-thread="studio" aria-selected="false">
-                        <div class="lead-btn__top"><span class="lead-btn__name">Example Studio</span><span class="lead-btn__time">09:31</span></div>
-                        <span class="lead-btn__msg">Can I talk to a person?</span>
-                        <span class="tag-pill tag-pill--peach">Ana · human</span>
-                      </button>
-                    </li>
-                    <li>
-                      <button class="lead-btn" type="button" data-thread="gym" aria-selected="false">
-                        <div class="lead-btn__top"><span class="lead-btn__name">Example Gym</span><span class="lead-btn__time">Yesterday</span></div>
-                        <span class="lead-btn__msg">stop</span>
-                        <span class="tag-pill">Opted out</span>
-                      </button>
-                    </li>
-                  </ul>
-                </aside>
-
-                <div class="app-main">
-                  <div class="app-main__head">
-                    <strong id="thread-title">Example Clinic</strong>
-                    <span class="live-badge" id="thread-badge"><span class="pulse" aria-hidden="true"></span><span id="thread-status">AI answering</span></span>
-                  </div>
-
-                  <div class="app-thread" id="thread-body" aria-live="polite">
-                    <p class="bubble bubble--in">Do you have an appointment tomorrow at 10:00?<span class="bubble__meta">10:02</span></p>
-                    <div class="trace-strip">
-                      <div class="trace-cell"><span>check_calendar</span><b>10:00 free</b></div>
-                      <div class="trace-cell"><span>book_slot</span><b>Saved</b></div>
-                      <div class="trace-cell"><span>guardrails</span><b>Passed</b></div>
-                    </div>
-                    <p class="bubble bubble--out">Yes. Tomorrow at 10:00 is reserved for you at Example Clinic.<span class="bubble__meta">10:02 · Sales agent</span></p>
-                  </div>
-
-                  <div class="app-foot">
-                    <div>
-                      <span>Deal stage</span>
-                      <b id="deal-stage">Qualified</b>
-                      <div class="progress-track"><i id="deal-meter" style="width: 58%"></i></div>
-                    </div>
-                    <div><span>Pipeline</span><b id="deal-pipeline">Appointments</b></div>
-                    <div><span>Next step</span><b id="deal-next">24h reminder</b></div>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Panel 2: Interactive Kanban Pipeline -->
-              <div class="showcase-panel" id="show-pipeline" role="tabpanel" aria-labelledby="tab-pipeline" hidden>
-                <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:16px; flex-wrap:wrap;">
-                  <div>
-                    <strong style="font-size:16px;">crm_pipelines · Appointments</strong>
-                    <p style="font-size:13.5px; color:var(--ink-secondary);">Cards reorder using decimal position_in_stage without renumbering.</p>
-                  </div>
-                  <button class="btn btn--dark btn--sm" type="button" id="sim-qualify">Simulate AI qualify</button>
-                </div>
-                <div class="kanban">
-                  <div class="kanban__col" id="col-new">
-                    <div class="kanban__head"><span>New</span><b id="count-new">3</b></div>
-                    <div class="k-card k-card--ember"><b>Example Clinic</b><small>WhatsApp · AI</small></div>
-                    <div class="k-card" id="card-bakery"><b>Example Bakery</b><small>Instagram</small></div>
-                  </div>
-                  <div class="kanban__col" id="col-qualified">
-                    <div class="kanban__head"><span>Qualified</span><b id="count-qualified">2</b></div>
-                    <div class="k-card k-card--ember"><b>Example Dental</b><small>Booked 10:00</small></div>
-                  </div>
-                  <div class="kanban__col">
-                    <div class="kanban__head"><span>Proposal</span><b>1</b></div>
-                    <div class="k-card"><b>Example Studio</b><small>Ana owns thread</small></div>
-                  </div>
-                  <div class="kanban__col">
-                    <div class="kanban__head"><span>Won</span><b>1</b></div>
-                    <div class="k-card"><b>Example Salon</b><small>Telegram</small></div>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Panel 3: Guardrails Gate -->
-              <div class="showcase-panel" id="show-guardrails" role="tabpanel" aria-labelledby="tab-guardrails" hidden>
-                <div style="margin-bottom:16px;">
-                  <strong style="font-size:16px;">Outbound safety gate · app/api/v1</strong>
-                  <p style="font-size:13.5px; color:var(--ink-secondary);">The worker never talks to customers directly; every reply passes these checks before WAHA sends.</p>
-                </div>
-                <div class="stage-widget" style="max-width:100%;">
-                  <div class="check-row"><span>Contact replied “stop” (opt-out)</span><span class="tag-pill tag-pill--peach">Blocked</span></div>
-                  <div class="check-row"><span>Outside WhatsApp 24-hour window</span><span class="tag-pill">Template required</span></div>
-                  <div class="check-row"><span>Unapproved discount or custom promise</span><span class="tag-pill tag-pill--peach">Blocked</span></div>
-                  <div class="check-row"><span>“Confirmed” without saved booking tool write</span><span class="tag-pill tag-pill--peach">Blocked</span></div>
-                  <div class="check-row"><span>Human agent opened or replied to thread</span><span class="tag-pill tag-pill--sage">AI silenced</span></div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" aria-labelledby="how-title">
-      <div class="container">
-        <div class="section__head" data-reveal>
-          <h2 id="how-title">How LeadPilot turns chats into closed deals</h2>
-          <p>Four architectural layers keep AI agents fast, factual, and safe on live customer WhatsApp numbers.</p>
-        </div>
-
-        <div class="split-stack">
-          <!-- Card 1 -->
-          <article class="feature-card" data-reveal>
-            <div class="feature-stage feature-stage--peach">
-              <span class="crosshair crosshair--tl">+</span><span class="crosshair crosshair--tr">+</span>
-              <span class="crosshair crosshair--bl">+</span><span class="crosshair crosshair--br">+</span>
-              <div class="stage-widget">
-                <div class="check-row"><span class="check-row__strike">“Sure, 30% off today!”</span><span class="tag-pill tag-pill--peach">Blocked</span></div>
-                <div class="check-row"><span class="check-row__strike">“You’re confirmed!” (no tool call)</span><span class="tag-pill tag-pill--peach">Blocked</span></div>
-                <div class="check-row"><span>Calendar slot saved at 10:00</span><span class="tag-pill tag-pill--sage">✓ Verified</span></div>
-                <div class="check-row"><span>Redis anti-ban pace (1.2 s)</span><span class="tag-pill tag-pill--sage">✓ Active</span></div>
-              </div>
-            </div>
-            <div class="feature-card__copy">
-              <h3>Guardrails before every single send</h3>
-              <p>Workers queue replies back through the Next.js app. Unapproved discounts, unverified booking confirmations, and opted-out contacts are stopped automatically before WAHA transmits.</p>
-              <div class="feature-meta">
-                <span class="mono-chip">24h window</span>
-                <span class="mono-chip">1.2 s pacing</span>
-                <span class="mono-chip">opt-out check</span>
-              </div>
-            </div>
-          </article>
-
-          <!-- Card 2 -->
-          <article class="feature-card feature-card--flip" data-reveal>
-            <div class="feature-stage feature-stage--espresso">
-              <span class="crosshair crosshair--tl">+</span><span class="crosshair crosshair--tr">+</span>
-              <span class="crosshair crosshair--bl">+</span><span class="crosshair crosshair--br">+</span>
-              <div class="stage-widget stage-widget--dark">
-                <div class="check-row"><span>Catalog PDF &amp; FAQ chunks</span><span class="tag-pill tag-pill--sage">pgvector</span></div>
-                <div class="check-row"><span>Customer preferences</span><span class="tag-pill">save_lead_note</span></div>
-                <div class="check-row"><span>“Closed on Sundays”</span><span class="tag-pill">Org memory</span></div>
-                <div class="check-row"><span>Long thread compaction</span><span class="tag-pill tag-pill--peach">Summary</span></div>
-              </div>
-            </div>
-            <div class="feature-card__copy">
-              <h3>Grounded in your catalog and memory</h3>
-              <p>Upload PDFs, FAQs, and price lists once. The rag-indexer worker embeds excerpts into pgvector while lead memory and organization rules keep every conversation consistent and cheap.</p>
-              <div class="feature-meta">
-                <span class="mono-chip">pgvector</span>
-                <span class="mono-chip">search_knowledge</span>
-                <span class="mono-chip">Jev helper</span>
-              </div>
-            </div>
-          </article>
-
-          <!-- Card 3 -->
-          <article class="feature-card" data-reveal>
-            <div class="feature-stage feature-stage--peach">
-              <span class="crosshair crosshair--tl">+</span><span class="crosshair crosshair--tr">+</span>
-              <span class="crosshair crosshair--bl">+</span><span class="crosshair crosshair--br">+</span>
-              <div class="stage-widget">
-                <div class="check-row"><span>Day 1 · Silence after quote</span><span class="tag-pill">Wait 24h</span></div>
-                <div class="check-row"><span>Day 2 · AI check-in message</span><span class="tag-pill tag-pill--sage">Sent</span></div>
-                <div class="check-row"><span>Lead replies “Tuesday works”</span><span class="tag-pill tag-pill--peach">Back to AI</span></div>
-              </div>
-            </div>
-            <div class="feature-card__copy">
-              <h3>Visual follow-ups that stop on reply</h3>
-              <p>Build drag-and-drop follow-up flows with waits, fixed or AI-generated touches, and reply classifiers. The moment a lead responds, the sequence stops and hands the thread back to your agent.</p>
-              <div class="feature-meta">
-                <span class="mono-chip">scheduler</span>
-                <span class="mono-chip">visual flows</span>
-                <span class="mono-chip">webhooks</span>
-              </div>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" style="padding-top: 16px;" aria-labelledby="saas-title">
-      <div class="container">
-        <div class="spotlight-dark" data-reveal>
-          <div class="spotlight-dark__head">
-            <div>
-              <h2 id="saas-title">Self-host one VPS, or resell as SaaS</h2>
-              <p>Every business table carries organization_id with Postgres Row Level Security. Deploy one server per client with install.sh, or run shared multi-tenant billing with Stripe and Asaas.</p>
-            </div>
-            <div class="spotlight-dark__actions">
-              <a class="btn btn--white" href="./architecture.html">Explore architecture →</a>
-              <a class="btn btn--ghost-dark" href="./deploy.html#commands">CLI setup</a>
-            </div>
-          </div>
-          <div class="spotlight-grid">
-            <div class="spot-cell">
-              <b>Postgres Row Level Security</b>
-              <p>fn_user_org_ids() isolates tenants at the database layer across ~160 tables.</p>
-            </div>
-            <div class="spot-cell">
-              <b>Stripe &amp; Asaas billing</b>
-              <p>Built-in seat, channel, and AI spending limits with trials, dunning, and /admin.</p>
-            </div>
-            <div class="spot-cell">
-              <b>LGPD &amp; 5-year audit log</b>
-              <p>Append-only api_audit_log, data export, anonymization, and signed PDF reports.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" aria-labelledby="faq-title">
-      <div class="container">
-        <div class="section__head" data-reveal>
-          <h2 id="faq-title">Common questions</h2>
-          <p>Direct answers from how LeadPilot CRM is engineered.</p>
-        </div>
-
-        <div class="faq-card" data-reveal>
-          <div class="faq-item">
-            <h3>Which AI models can we connect?</h3>
-            <p>Anthropic, OpenAI, OpenRouter, or any custom OpenAI-compatible endpoint. Keys store encrypted per company with a hard monthly spending cap in AI Usage.</p>
-          </div>
-          <div class="faq-item">
-            <h3>When does a human take over a chat?</h3>
-            <p>Whenever a customer asks for a person, hits a configured keyword, reaches a spending cap, or a teammate opens and replies to the thread.</p>
-          </div>
-          <div class="faq-item">
-            <h3>Will WhatsApp ban our business number?</h3>
-            <p>WAHA and Redis enforce human-like pacing (~1.2 s per message), quiet hours at night, and warm-up limits for newly connected numbers.</p>
-          </div>
-          <div class="faq-item">
-            <h3>Can we test prompts before customers see them?</h3>
-            <p>Yes. Agents use draft and published versions. You edit and test a draft safely; live customers only ever talk to the published version.</p>
-          </div>
-          <div class="faq-item">
-            <h3>Does it support voice calls too?</h3>
-            <p>Optional Docker services (wacalls, asterisk, voice-agent) let an AI answer phone calls alongside WhatsApp, Instagram, and Telegram.</p>
-          </div>
-          <div class="faq-item">
-            <h3>How do we run it locally?</h3>
-            <p>Start local Supabase, copy .env.example to .env.local, load supabase/baseline.sql, and run pnpm dev beside pnpm worker.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="bridge" data-dark-zone aria-labelledby="bridge-title">
-      <div class="container" data-reveal>
-        <h2 id="bridge-title">Put an agent on WhatsApp today.</h2>
-        <p>Start a hosted workspace or launch the entire Docker stack on your own server in minutes.</p>
-        <div class="bridge__actions">
-          <a class="btn btn--white" href="./deploy.html#trial">Start free trial →</a>
-          <a class="btn btn--ghost-dark" href="./workflow.html">Trace one message</a>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="footer" data-dark-zone>
-    <div class="container">
-      <div class="footer__top">
-        <div class="footer__lead">
-          <h2>Run LeadPilot CRM</h2>
-          <p>Next.js, Supabase Postgres RLS, WAHA, Redis, and Caddy. Self-hosted or shared SaaS.</p>
-          <div class="cli-pill cli-pill--light">
-            <span class="cli-pill__prompt">$</span>
-            <span>bash scripts/local-supabase.sh</span>
-            <button class="cli-copy-btn" type="button" data-copy-text="bash scripts/local-supabase.sh">Copy</button>
-          </div>
-        </div>
-        <nav class="footer__col" aria-label="Product">
+        <nav class="footer-col" aria-label="Product">
           <h3>Product</h3>
           <ul>
             <li><a href="./index.html">Overview</a></li>
-            <li><a href="./workflow.html">Message workflow</a></li>
-            <li><a href="./architecture.html">Architecture</a></li>
-            <li><a href="./deploy.html">Deploy &amp; trial</a></li>
+            <li><a href="./workflow.html">Workflow</a></li>
+            <li><a href="./index.html#pipeline">Signal pipeline</a></li>
+            <li><a href="./index.html#guard-head">Guardrails</a></li>
           </ul>
         </nav>
-        <nav class="footer__col" aria-label="Resources">
-          <h3>Project</h3>
+        <nav class="footer-col" aria-label="Architecture">
+          <h3>Architecture</h3>
           <ul>
-            <li><a href="https://github.com/PradeepSomannavar/leadpilot-crm" target="_blank" rel="noopener noreferrer">GitHub repository</a></li>
-            <li><a href="./architecture.html#models">VPS vs Shared SaaS</a></li>
-            <li><a href="./deploy.html#commands">Local CLI setup</a></li>
-            <li><a href="./deploy.html#checks">Verification suite</a></li>
+            <li><a href="./architecture.html">Docker stack</a></li>
+            <li><a href="./architecture.html#models">VPS vs SaaS</a></li>
+            <li><a href="./architecture.html#services">Postgres RLS</a></li>
+          </ul>
+        </nav>
+        <nav class="footer-col" aria-label="Deploy">
+          <h3>Deploy</h3>
+          <ul>
+            <li><a href="./deploy.html#trial">Hosted trial</a></li>
+            <li><a href="./deploy.html#commands">Local CLI</a></li>
+            <li><a href="./deploy.html#checks">Verification</a></li>
+            <li><a href="https://github.com/PradeepSomannavar/leadpilot" target="_blank" rel="noopener noreferrer">GitHub ↗</a></li>
           </ul>
         </nav>
       </div>
-
-      <div class="footer__meta">
-        <span>Built on Next.js, Supabase Postgres RLS, WAHA, and Redis. LGPD ready.</span>
-        <span><a href="https://github.com/PradeepSomannavar/leadpilot-crm" target="_blank" rel="noopener noreferrer">PradeepSomannavar/leadpilot-crm</a></span>
+      <div class="footer-wordmark" aria-hidden="true"><span>LeadPilot</span></div>
+      <div class="footer-bottom">
+        <span>LeadPilot CRM · Next.js, Supabase RLS, WAHA, Redis · LGPD ready.</span>
+        <div class="footer-bottom__right">
+          <span>Press <kbd class="kbd">⌘K</kbd> anywhere</span>
+        </div>
       </div>
-    </div>
-
-    <div class="footer__finale">
-      <a class="footer__wordmark" href="#top" aria-label="Back to top">LeadPilot</a>
-    </div>
-  </footer>
+    </footer>
+  </main>
 
   <script src="./app.js" defer></script>
 </body>

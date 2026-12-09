@@ -3,194 +3,101 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Architecture — LeadPilot CRM Docker services &amp; multi-tenant SaaS</title>
+  <title>Architecture — LeadPilot CRM</title>
   <meta name="description" content="Explore LeadPilot CRM Docker containers, Postgres Row Level Security multi-tenancy, and built-in Stripe or Asaas SaaS billing.">
   <script>document.documentElement.classList.add('js');</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+  <link rel="icon" type="image/jpeg" href="./assets/leadpilot-logo.jpg">
   <link rel="stylesheet" href="./styles.css">
 </head>
-<body id="top">
+<body>
   <a class="skip" href="#main">Skip to content</a>
-
-  <header class="nav-float" data-nav-float data-theme="dark">
-    <nav class="nav-pill" aria-label="Primary">
-      <a class="brand" href="./index.html" aria-label="LeadPilot CRM home">
-        <span class="brand__icon" aria-hidden="true">L</span>
-        <span>LeadPilot</span>
-      </a>
-      <div class="nav-links">
+  <header class="topbar">
+    <div class="topbar__inner">
+      <a class="brand" href="./index.html"><img class="brand__logo" src="./assets/leadpilot-logo.jpg" width="22" height="22" alt=""><span>LeadPilot</span></a>
+      <nav class="nav-links" aria-label="Primary">
         <a href="./index.html">Overview</a>
         <a href="./workflow.html">Workflow</a>
         <a href="./architecture.html" aria-current="page">Architecture</a>
         <a href="./deploy.html">Deploy</a>
+      </nav>
+      <div class="nav-right">
+        <button class="cmd-trigger" type="button" data-cmd-open aria-label="Open command menu"><span>Jump to…</span><kbd class="kbd">⌘K</kbd></button>
+        <a class="icon-link" href="https://github.com/PradeepSomannavar/leadpilot" target="_blank" rel="noopener noreferrer" aria-label="GitHub repository">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"/></svg>
+        </a>
+        <a class="btn btn--primary btn--sm" href="./deploy.html#trial">Start free trial</a>
       </div>
-      <a class="nav-cta" href="./deploy.html#trial">Start free trial</a>
-    </nav>
+    </div>
   </header>
 
-  <main id="main">
-    <section class="hero hero--sub" data-dark-zone aria-labelledby="arch-title">
-      <div class="container">
-        <div class="hero__stack">
-          <a class="announce-pill" href="./deploy.html#commands">
-            <span class="announce-pill__dot" aria-hidden="true">●</span>
-            <span>docker-compose.prod.yml · ~160 Postgres tables</span>
-          </a>
-          <h1 id="arch-title">One app, background workers, one database</h1>
-          <p class="lead">Self-host on a dedicated VPS per client, or run shared multi-tenant SaaS with Postgres Row Level Security.</p>
+  <main id="main" class="frame">
+    <section class="hero-sec">
+      <div class="hero-pad hero-pad--sub">
+        <h1>One app, background workers, one database.</h1>
+        <div class="hero-sub">
+          <p>Self-host on a dedicated client VPS, or run shared multi-tenant SaaS with Postgres Row Level Security and Stripe or Asaas billing.</p>
         </div>
       </div>
     </section>
 
-    <section class="section" id="services" aria-labelledby="svc-title">
-      <div class="container">
-        <div class="section__head" data-reveal>
-          <h2 id="svc-title">What runs on the server</h2>
-          <p>Each Docker container owns a single responsibility so background work never slows down the CRM screens.</p>
-        </div>
-
-        <div class="table-card" data-reveal>
-          <table class="data-table">
-            <thead>
-              <tr>
-                <th scope="col">Service</th>
-                <th scope="col">What it does</th>
-                <th scope="col">If it stops</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <th scope="row">app</th>
-                <td>Next.js screens, REST API (/api/v1), WhatsApp &amp; payment webhooks, MCP server</td>
-                <td>Screens and incoming messages stop</td>
-              </tr>
-              <tr>
-                <th scope="row">worker</th>
-                <td>AI agent turns, audio transcription, pgvector RAG indexing, LGPD exports</td>
-                <td>Messages save; AI replies pause</td>
-              </tr>
-              <tr>
-                <th scope="row">scheduler</th>
-                <td>Timed /api/v1/cron routes for follow-ups, reminders, stuck-message recovery</td>
-                <td>Follow-ups and reminders pause</td>
-              </tr>
-              <tr>
-                <th scope="row">waha + redis</th>
-                <td>WhatsApp Web QR sessions (NOWEB) and anti-ban rate-limit counters</td>
-                <td>WhatsApp numbers go offline</td>
-              </tr>
-              <tr>
-                <th scope="row">caddy + voice</th>
-                <td>HTTPS proxy plus optional wacalls, asterisk, and voice-agent containers</td>
-                <td>Public domain or voice calls pause</td>
-              </tr>
-              <tr>
-                <th scope="row">Supabase</th>
-                <td>Postgres (~160 tables, baseline.sql), Auth, Storage, and Realtime</td>
-                <td>Core database and login stop</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
+    <section class="band" id="services">
+      <table class="data-table">
+        <thead><tr><th scope="col">Service</th><th scope="col">What it does</th><th scope="col">If it stops</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">app</th><td>Next.js screens, REST API (/api/v1), webhooks, MCP server</td><td>Screens and incoming messages stop</td></tr>
+          <tr><th scope="row">worker</th><td>AI agent turns, transcription, pgvector RAG indexing, LGPD exports</td><td>Messages save; AI stops replying</td></tr>
+          <tr><th scope="row">scheduler</th><td>Timed /api/v1/cron routes for follow-ups, reminders, retention</td><td>Follow-ups and reminders pause</td></tr>
+          <tr><th scope="row">waha + redis</th><td>WhatsApp Web QR sessions (NOWEB) and anti-ban rate-limit counters</td><td>WhatsApp numbers go offline</td></tr>
+          <tr><th scope="row">caddy + voice</th><td>HTTPS proxy plus optional wacalls, asterisk, and voice-agent</td><td>Public domain or voice calls pause</td></tr>
+          <tr><th scope="row">Supabase</th><td>Postgres (~160 tables, baseline.sql), Auth, Storage, Realtime</td><td>Core database and auth stop</td></tr>
+        </tbody>
+      </table>
     </section>
 
-    <section class="section" style="padding-top: 0;" id="models" aria-labelledby="models-title">
-      <div class="container">
-        <div class="section__head" data-reveal>
-          <h2 id="models-title">Two ways to sell LeadPilot</h2>
-          <p>Choose dedicated single-tenant servers or shared SaaS with Stripe and Asaas billing already built in.</p>
+    <section class="band" id="models">
+      <table class="data-table">
+        <thead><tr><th scope="col">Capability</th><th scope="col">Model 1 · Single-server VPS</th><th scope="col">Model 2 · Shared SaaS</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Isolation</th><td>Dedicated server and Postgres per client</td><td>organization_id Postgres RLS (fn_user_org_ids)</td></tr>
+          <tr><th scope="row">Operations</th><td>install.sh, update.sh, backup.sh, restore.sh</td><td>Single Docker installation + /admin console</td></tr>
+          <tr><th scope="row">Billing</th><td>Per-server licensing</td><td>Stripe &amp; Asaas plans, trials, dunning, suspension</td></tr>
+          <tr><th scope="row">AI spending</th><td>Client-owned encrypted keys</td><td>Per-tenant key or shared key with budget cap</td></tr>
+          <tr><th scope="row">Channels</th><td>WhatsApp, Instagram, Telegram + Asterisk voice</td><td>Multi-channel + per-company branding &amp; support</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <footer class="site-footer crosshair">
+      <div class="footer-bar">
+        <span class="footer-status"><span class="dot dot--pulse" aria-hidden="true"></span>All services operational · Next.js · WAHA · Redis</span>
+        <div class="footer-cmd" data-sheen>
+          <span>$</span>
+          <code>bash hostgator-setup-kit/install.sh</code>
+          <button type="button" data-copy data-copy-text="bash hostgator-setup-kit/install.sh">Copy</button>
         </div>
-
-        <div class="install-card" data-reveal>
-          <div class="stone-tabs" role="tablist" aria-label="Hosting model">
-            <button class="stone-tab" type="button" role="tab" aria-selected="true" aria-controls="panel-vps" id="tab-vps">Model 1 · One server per client</button>
-            <button class="stone-tab" type="button" role="tab" aria-selected="false" aria-controls="panel-saas" id="tab-saas" tabindex="-1">Model 2 · Shared SaaS</button>
-          </div>
-
-          <div id="panel-vps" role="tabpanel" aria-labelledby="tab-vps">
-            <div class="stage-widget" style="max-width: 100%; box-shadow: none;">
-              <div class="check-row"><span>Data isolation</span><b>Dedicated VPS and Postgres per client</b></div>
-              <div class="check-row"><span>Server lifecycle</span><b>install.sh, update.sh, backup.sh, restore.sh</b></div>
-              <div class="check-row"><span>AI provider keys</span><b>Client-owned encrypted keys</b></div>
-              <div class="check-row"><span>Branding</span><b>Custom name, logo, and accent per install</b></div>
-            </div>
-          </div>
-
-          <div id="panel-saas" role="tabpanel" aria-labelledby="tab-saas" hidden>
-            <div class="stage-widget" style="max-width: 100%; box-shadow: none;">
-              <div class="check-row"><span>Tenant isolation</span><b>organization_id Postgres RLS (fn_user_org_ids)</b></div>
-              <div class="check-row"><span>Plans &amp; billing</span><b>Stripe or Asaas, free trials, dunning, suspension</b></div>
-              <div class="check-row"><span>Platform admin</span><b>/admin console + logged support access</b></div>
-              <div class="check-row"><span>AI cost control</span><b>Per-tenant keys or shared key with monthly budget cap</b></div>
-            </div>
+      </div>
+      <div class="footer-grid">
+        <div class="footer-brand-col">
+          <a class="brand" href="./index.html"><img class="brand__logo brand__logo--lg" src="./assets/leadpilot-logo.jpg" width="26" height="26" alt=""><span>LeadPilot CRM</span></a>
+          <p class="footer-desc">WhatsApp, Instagram, and Telegram AI sales CRM with verified calendar bookings, app guardrails, and Postgres RLS isolation.</p>
+          <div class="footer-actions">
+            <a class="icon-link" href="https://github.com/PradeepSomannavar/leadpilot" target="_blank" rel="noopener noreferrer" aria-label="GitHub repository"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"/></svg></a>
+            <button class="cmd-trigger" type="button" data-cmd-open><span>Command menu</span><kbd class="kbd">⌘K</kbd></button>
           </div>
         </div>
-
-        <div class="compat-bar" data-reveal style="--d: 1">
-          <div class="compat-cell">Anthropic</div>
-          <div class="compat-cell">OpenAI</div>
-          <div class="compat-cell">OpenRouter</div>
-          <div class="compat-cell">Stripe</div>
-          <div class="compat-cell">Asaas</div>
-        </div>
+        <nav class="footer-col" aria-label="Product"><h3>Product</h3><ul><li><a href="./index.html">Overview</a></li><li><a href="./workflow.html">Workflow</a></li><li><a href="./index.html#pipeline">Signal pipeline</a></li><li><a href="./index.html#guard-head">Guardrails</a></li></ul></nav>
+        <nav class="footer-col" aria-label="Architecture"><h3>Architecture</h3><ul><li><a href="./architecture.html">Docker stack</a></li><li><a href="./architecture.html#models">VPS vs SaaS</a></li><li><a href="./architecture.html#services">Postgres RLS</a></li></ul></nav>
+        <nav class="footer-col" aria-label="Deploy"><h3>Deploy</h3><ul><li><a href="./deploy.html#trial">Hosted trial</a></li><li><a href="./deploy.html#commands">Local CLI</a></li><li><a href="./deploy.html#checks">Verification</a></li><li><a href="https://github.com/PradeepSomannavar/leadpilot" target="_blank" rel="noopener noreferrer">GitHub ↗</a></li></ul></nav>
       </div>
-    </section>
-
-    <section class="bridge" data-dark-zone aria-labelledby="bridge-title">
-      <div class="container" data-reveal>
-        <h2 id="bridge-title">Ready to deploy?</h2>
-        <p>Start a hosted workspace or boot the full stack on your laptop in four commands.</p>
-        <div class="bridge__actions">
-          <a class="btn btn--white" href="./deploy.html#trial">Start free trial →</a>
-          <a class="btn btn--ghost-dark" href="./deploy.html#commands">Local commands</a>
-        </div>
+      <div class="footer-wordmark" aria-hidden="true"><span>LeadPilot</span></div>
+      <div class="footer-bottom">
+        <span>LeadPilot CRM · Next.js, Supabase RLS, WAHA, Redis · LGPD ready.</span>
+        <div class="footer-bottom__right"><span>Press <kbd class="kbd">⌘K</kbd> anywhere</span></div>
       </div>
-    </section>
+    </footer>
   </main>
-
-  <footer class="footer" data-dark-zone>
-    <div class="container">
-      <div class="footer__top">
-        <div class="footer__lead">
-          <h2>Run LeadPilot CRM</h2>
-          <p>Next.js, Supabase Postgres RLS, WAHA, Redis, and Caddy. Self-hosted or shared SaaS.</p>
-          <div class="cli-pill cli-pill--light">
-            <span class="cli-pill__prompt">$</span>
-            <span>bash scripts/local-supabase.sh</span>
-            <button class="cli-copy-btn" type="button" data-copy-text="bash scripts/local-supabase.sh">Copy</button>
-          </div>
-        </div>
-        <nav class="footer__col" aria-label="Product">
-          <h3>Product</h3>
-          <ul>
-            <li><a href="./index.html">Overview</a></li>
-            <li><a href="./workflow.html">Message workflow</a></li>
-            <li><a href="./architecture.html">Architecture</a></li>
-            <li><a href="./deploy.html">Deploy &amp; trial</a></li>
-          </ul>
-        </nav>
-        <nav class="footer__col" aria-label="Resources">
-          <h3>Project</h3>
-          <ul>
-            <li><a href="https://github.com/PradeepSomannavar/leadpilot-crm" target="_blank" rel="noopener noreferrer">GitHub repository</a></li>
-            <li><a href="./architecture.html#models">VPS vs Shared SaaS</a></li>
-            <li><a href="./deploy.html#commands">Local CLI setup</a></li>
-            <li><a href="./deploy.html#checks">Verification suite</a></li>
-          </ul>
-        </nav>
-      </div>
-      <div class="footer__meta">
-        <span>Built on Next.js, Supabase Postgres RLS, WAHA, and Redis. LGPD ready.</span>
-        <span><a href="https://github.com/PradeepSomannavar/leadpilot-crm" target="_blank" rel="noopener noreferrer">PradeepSomannavar/leadpilot-crm</a></span>
-      </div>
-    </div>
-    <div class="footer__finale">
-      <a class="footer__wordmark" href="#top" aria-label="Back to top">LeadPilot</a>
-    </div>
-  </footer>
-
   <script src="./app.js" defer></script>
 </body>
 </html>

@@ -3,153 +3,121 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Deploy — Start a LeadPilot CRM trial or run it locally</title>
+  <title>Deploy — LeadPilot CRM</title>
   <meta name="description" content="Request a hosted LeadPilot CRM workspace or launch local Supabase, Next.js, and the AI worker on your own machine.">
   <script>document.documentElement.classList.add('js');</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+  <link rel="icon" type="image/jpeg" href="./assets/leadpilot-logo.jpg">
   <link rel="stylesheet" href="./styles.css">
 </head>
-<body id="top">
+<body>
   <a class="skip" href="#main">Skip to content</a>
-
-  <header class="nav-float" data-nav-float data-theme="dark">
-    <nav class="nav-pill" aria-label="Primary">
-      <a class="brand" href="./index.html" aria-label="LeadPilot CRM home">
-        <span class="brand__icon" aria-hidden="true">L</span>
-        <span>LeadPilot</span>
-      </a>
-      <div class="nav-links">
+  <header class="topbar">
+    <div class="topbar__inner">
+      <a class="brand" href="./index.html"><img class="brand__logo" src="./assets/leadpilot-logo.jpg" width="22" height="22" alt=""><span>LeadPilot</span></a>
+      <nav class="nav-links" aria-label="Primary">
         <a href="./index.html">Overview</a>
         <a href="./workflow.html">Workflow</a>
         <a href="./architecture.html">Architecture</a>
         <a href="./deploy.html" aria-current="page">Deploy</a>
+      </nav>
+      <div class="nav-right">
+        <button class="cmd-trigger" type="button" data-cmd-open aria-label="Open command menu"><span>Jump to…</span><kbd class="kbd">⌘K</kbd></button>
+        <a class="icon-link" href="https://github.com/PradeepSomannavar/leadpilot" target="_blank" rel="noopener noreferrer" aria-label="GitHub repository">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"/></svg>
+        </a>
+        <a class="btn btn--primary btn--sm" href="#commands">CLI setup</a>
       </div>
-      <a class="nav-cta" href="#commands">CLI setup</a>
-    </nav>
+    </div>
   </header>
 
-  <main id="main">
-    <section class="hero hero--sub" data-dark-zone aria-labelledby="dep-title">
-      <div class="container">
-        <div class="hero__stack">
-          <a class="announce-pill" href="./workflow.html">
-            <span class="announce-pill__dot" aria-hidden="true">●</span>
-            <span>Node 22 · pnpm · Docker Desktop · Supabase</span>
-          </a>
-          <h1 id="dep-title">Our server, or yours</h1>
-          <p class="lead">Request a hosted LeadPilot workspace or boot the full stack on your laptop or VPS.</p>
+  <main id="main" class="frame">
+    <section class="hero-sec">
+      <div class="hero-pad hero-pad--sub">
+        <h1>Our server, or yours.</h1>
+        <div class="hero-sub">
+          <p>Request a hosted LeadPilot workspace or boot Supabase, Next.js, and the AI worker locally in four commands.</p>
         </div>
       </div>
     </section>
 
-    <section class="section" id="trial" aria-labelledby="trial-title">
-      <div class="container">
-        <div class="form-grid">
-          <div class="form-card" data-reveal>
-            <h2 id="trial-title" style="font-size: 24px;">Hosted workspace</h2>
-            <p style="font-size: 14.5px; color: var(--ink-secondary);">Scan a WhatsApp QR code, publish your first sales agent, and test guardrails safely.</p>
-            <form class="signup" data-endpoint="" novalidate>
-              <label for="workspace-email">Work email</label>
-              <div class="signup__row">
-                <input id="workspace-email" name="email" type="email" autocomplete="email" placeholder="team@example.com" required>
-                <button class="btn btn--dark" type="submit">Start trial</button>
-              </div>
-              <p class="signup__help" id="workspace-help" aria-live="polite"></p>
-            </form>
-          </div>
-
-          <div class="install-card" id="commands" data-reveal style="--d: 1">
-            <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap;">
-              <div class="stone-tabs" role="tablist" aria-label="Environment">
-                <button class="stone-tab" type="button" role="tab" aria-selected="true" aria-controls="c-local" id="ct-local">Local dev</button>
-                <button class="stone-tab" type="button" role="tab" aria-selected="false" aria-controls="c-vps" id="ct-vps" tabindex="-1">Production VPS</button>
-              </div>
-              <button class="btn btn--outline btn--sm" type="button" data-copy="">Copy commands</button>
+    <section class="band" id="trial">
+      <div class="grid-2">
+        <div class="cell">
+          <h3>Hosted workspace</h3>
+          <p>Scan a WhatsApp QR code, publish your first sales agent, and test guardrails safely.</p>
+          <form class="signup" data-endpoint="" novalidate>
+            <label for="workspace-email" style="font-size: 12.5px; color: var(--ink-1);">Work email</label>
+            <div class="signup__row">
+              <input id="workspace-email" name="email" type="email" autocomplete="email" placeholder="team@company.com" required>
+              <button class="btn btn--primary" type="submit">Start trial</button>
             </div>
+            <p class="signup__help" id="workspace-help" aria-live="polite"></p>
+          </form>
+        </div>
 
-            <pre class="code-box" id="c-local" role="tabpanel" aria-labelledby="ct-local"><code>bash scripts/local-supabase.sh
+        <div class="cell" id="commands">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap;">
+            <div class="seg-tabs" role="tablist" aria-label="Environment">
+              <button class="seg-tab" type="button" role="tab" aria-selected="true" aria-controls="c-local" id="ct-local">Local dev</button>
+              <button class="seg-tab" type="button" role="tab" aria-selected="false" aria-controls="c-vps" id="ct-vps" tabindex="-1">Production VPS</button>
+            </div>
+            <button class="btn btn--secondary btn--sm" type="button" data-copy>Copy</button>
+          </div>
+          <pre class="code-box" id="c-local" role="tabpanel" aria-labelledby="ct-local"><code>bash scripts/local-supabase.sh
 cp .env.example .env.local
 pnpm install &amp;&amp; pnpm dev
 pnpm worker</code></pre>
-
-            <pre class="code-box" id="c-vps" role="tabpanel" aria-labelledby="ct-vps" hidden><code>cd hostgator-setup-kit
+          <pre class="code-box" id="c-vps" role="tabpanel" aria-labelledby="ct-vps" hidden><code>cd hostgator-setup-kit
 bash install.sh
 docker compose -f docker-compose.prod.yml ps</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="checks">
+      <table class="data-table">
+        <thead><tr><th scope="col">Command</th><th scope="col">What it checks</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">pnpm typecheck</th><td>TypeScript across app, API, and workers</td></tr>
+          <tr><th scope="row">pnpm lint</th><td>Code style and lint rules</td></tr>
+          <tr><th scope="row">pnpm test:unit</th><td>Vitest unit tests for agent logic and guardrails</td></tr>
+          <tr><th scope="row">pnpm test:db</th><td>Postgres Row Level Security isolation between organizations</td></tr>
+          <tr><th scope="row">pnpm test:shell</th><td>VPS installer, update, and backup scripts</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <footer class="site-footer crosshair">
+      <div class="footer-bar">
+        <span class="footer-status"><span class="dot dot--pulse" aria-hidden="true"></span>All services operational · Next.js · WAHA · Redis</span>
+        <div class="footer-cmd" data-sheen>
+          <span>$</span>
+          <code>bash hostgator-setup-kit/install.sh</code>
+          <button type="button" data-copy data-copy-text="bash hostgator-setup-kit/install.sh">Copy</button>
+        </div>
+      </div>
+      <div class="footer-grid">
+        <div class="footer-brand-col">
+          <a class="brand" href="./index.html"><img class="brand__logo brand__logo--lg" src="./assets/leadpilot-logo.jpg" width="26" height="26" alt=""><span>LeadPilot CRM</span></a>
+          <p class="footer-desc">WhatsApp, Instagram, and Telegram AI sales CRM with verified calendar bookings, app guardrails, and Postgres RLS isolation.</p>
+          <div class="footer-actions">
+            <a class="icon-link" href="https://github.com/PradeepSomannavar/leadpilot" target="_blank" rel="noopener noreferrer" aria-label="GitHub repository"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"/></svg></a>
+            <button class="cmd-trigger" type="button" data-cmd-open><span>Command menu</span><kbd class="kbd">⌘K</kbd></button>
           </div>
         </div>
+        <nav class="footer-col" aria-label="Product"><h3>Product</h3><ul><li><a href="./index.html">Overview</a></li><li><a href="./workflow.html">Workflow</a></li><li><a href="./index.html#pipeline">Signal pipeline</a></li><li><a href="./index.html#guard-head">Guardrails</a></li></ul></nav>
+        <nav class="footer-col" aria-label="Architecture"><h3>Architecture</h3><ul><li><a href="./architecture.html">Docker stack</a></li><li><a href="./architecture.html#models">VPS vs SaaS</a></li><li><a href="./architecture.html#services">Postgres RLS</a></li></ul></nav>
+        <nav class="footer-col" aria-label="Deploy"><h3>Deploy</h3><ul><li><a href="./deploy.html#trial">Hosted trial</a></li><li><a href="./deploy.html#commands">Local CLI</a></li><li><a href="./deploy.html#checks">Verification</a></li><li><a href="https://github.com/PradeepSomannavar/leadpilot" target="_blank" rel="noopener noreferrer">GitHub ↗</a></li></ul></nav>
       </div>
-    </section>
-
-    <section class="section" style="padding-top: 0;" id="checks" aria-labelledby="checks-title">
-      <div class="container">
-        <div class="section__head" data-reveal>
-          <h2 id="checks-title">Verification suite</h2>
-          <p>Run these commands after customizing screens, agent tools, or database migrations.</p>
-        </div>
-
-        <div class="table-card" data-reveal>
-          <table class="data-table">
-            <thead>
-              <tr>
-                <th scope="col">Command</th>
-                <th scope="col">What it checks</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr><th scope="row">pnpm typecheck</th><td>TypeScript across app, API, and workers</td></tr>
-              <tr><th scope="row">pnpm lint</th><td>Code style and lint rules</td></tr>
-              <tr><th scope="row">pnpm test:unit</th><td>Vitest unit tests for agent logic and guardrails</td></tr>
-              <tr><th scope="row">pnpm test:db</th><td>Postgres Row Level Security isolation between organizations</td></tr>
-              <tr><th scope="row">pnpm test:shell</th><td>VPS installer, update, and backup scripts</td></tr>
-            </tbody>
-          </table>
-        </div>
+      <div class="footer-wordmark" aria-hidden="true"><span>LeadPilot</span></div>
+      <div class="footer-bottom">
+        <span>LeadPilot CRM · Next.js, Supabase RLS, WAHA, Redis · LGPD ready.</span>
+        <div class="footer-bottom__right"><span>Press <kbd class="kbd">⌘K</kbd> anywhere</span></div>
       </div>
-    </section>
+    </footer>
   </main>
-
-  <footer class="footer" data-dark-zone>
-    <div class="container">
-      <div class="footer__top">
-        <div class="footer__lead">
-          <h2>Run LeadPilot CRM</h2>
-          <p>Next.js, Supabase Postgres RLS, WAHA, Redis, and Caddy. Self-hosted or shared SaaS.</p>
-          <div class="cli-pill cli-pill--light">
-            <span class="cli-pill__prompt">$</span>
-            <span>bash scripts/local-supabase.sh</span>
-            <button class="cli-copy-btn" type="button" data-copy-text="bash scripts/local-supabase.sh">Copy</button>
-          </div>
-        </div>
-        <nav class="footer__col" aria-label="Product">
-          <h3>Product</h3>
-          <ul>
-            <li><a href="./index.html">Overview</a></li>
-            <li><a href="./workflow.html">Message workflow</a></li>
-            <li><a href="./architecture.html">Architecture</a></li>
-            <li><a href="./deploy.html">Deploy &amp; trial</a></li>
-          </ul>
-        </nav>
-        <nav class="footer__col" aria-label="Resources">
-          <h3>Project</h3>
-          <ul>
-            <li><a href="https://github.com/PradeepSomannavar/leadpilot-crm" target="_blank" rel="noopener noreferrer">GitHub repository</a></li>
-            <li><a href="./architecture.html#models">VPS vs Shared SaaS</a></li>
-            <li><a href="./deploy.html#commands">Local CLI setup</a></li>
-            <li><a href="./deploy.html#checks">Verification suite</a></li>
-          </ul>
-        </nav>
-      </div>
-      <div class="footer__meta">
-        <span>Built on Next.js, Supabase Postgres RLS, WAHA, and Redis. LGPD ready.</span>
-        <span><a href="https://github.com/PradeepSomannavar/leadpilot-crm" target="_blank" rel="noopener noreferrer">PradeepSomannavar/leadpilot-crm</a></span>
-      </div>
-    </div>
-    <div class="footer__finale">
-      <a class="footer__wordmark" href="#top" aria-label="Back to top">LeadPilot</a>
-    </div>
-  </footer>
-
   <script src="./app.js" defer></script>
 </body>
 </html>
