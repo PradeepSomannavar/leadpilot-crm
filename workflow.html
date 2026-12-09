@@ -15,7 +15,7 @@
   <div class="banner"><div class="container"><a href="./architecture.html">Self-host or resell as SaaS.</a></div></div>
   <header class="bar" data-bar>
     <div class="container">
-      <a class="brand" href="./index.html" aria-label="LeadPilot CRM home">LeadPilot</a>
+      <a class="brand" href="./index.html" aria-label="LeadPilot CRM home"><span class="brand__mark" aria-hidden="true"></span>LeadPilot</a>
       <nav class="nav-links" aria-label="Primary">
         <a href="./index.html">Product</a>
         <a href="./workflow.html" aria-current="page">Workflow</a>
@@ -37,7 +37,7 @@
     <section class="section" aria-labelledby="stages-title">
       <div class="container">
         <div class="pinned">
-          <div>
+          <div data-reveal>
             <h2 id="stages-title">Four stages, all logged</h2>
             <ol class="steps" aria-label="Stages of one message">
               <li class="step is-active" data-step="1"><h3><button class="step-btn" type="button" data-step-btn="1" aria-pressed="true">1. The message lands</button></h3><p>Signed webhook, duplicate check, opt-out words.</p></li>
@@ -46,8 +46,8 @@
               <li class="step" data-step="4"><h3><button class="step-btn" type="button" data-step-btn="4" aria-pressed="false">4. The deal moves</button></h3><p>Stage, timeline and audit log in one write.</p></li>
             </ol>
           </div>
-          <div class="pinned__visual">
-            <div class="inspector" data-slot="stage" data-kind="product" data-alt="LeadPilot stage inspector">
+          <div class="pinned__visual" data-reveal style="--d: 1">
+            <div class="inspector" data-sheen data-slot="stage" data-kind="product" data-alt="LeadPilot stage inspector">
               <div class="inspector__head" data-keep><span class="inspector__title" id="insp-title">The message lands</span><span class="inspector__svc" id="insp-svc">app and WAHA</span></div>
               <dl class="rows-dl" id="insp-rows" data-keep>
                 <div><dt>Signature</dt><dd>HMAC verified</dd></div>
@@ -64,11 +64,11 @@
 
     <section class="section section--band" aria-labelledby="auto-title">
       <div class="container">
-        <div class="section-head">
+        <div class="section-head" data-reveal>
           <h2 id="auto-title">What runs without anyone typing</h2>
           <p class="lead">Follow-ups, rules and campaigns share the same safety limits.</p>
         </div>
-        <div class="rows">
+        <div class="rows" data-reveal style="--d: 1">
           <div class="row"><h3>Follow-up flows</h3><p>Waits, messages and conditions in a visual editor. A reply hands the lead back to the agent.</p></div>
           <div class="row"><h3>Automation rules</h3><p>When a deal moves or a form arrives: tag, notify the team, or call a webhook.</p></div>
           <div class="row"><h3>Campaigns and prospecting</h3><p>Broadcast to a filtered audience, or find businesses on the map.</p></div>
@@ -78,7 +78,7 @@
     </section>
 
     <section class="section" aria-labelledby="close-title">
-      <div class="container close">
+      <div class="container close" data-reveal>
         <h2 id="close-title">See it answer your own number.</h2>
         <div class="close__actions">
           <a class="btn btn--primary" href="./deploy.html#trial">Start free trial</a>
@@ -90,13 +90,54 @@
 
   <footer class="footer">
     <div class="container">
-      <div class="footer__grid">
-        <div><p class="footer__brand">LeadPilot</p><p class="muted">Sales CRM with AI agents on WhatsApp.</p></div>
-        <nav aria-label="Product"><h2>Product</h2><ul><li><a href="./index.html">Overview</a></li><li><a href="./workflow.html">Workflow</a></li></ul></nav>
-        <nav aria-label="Platform"><h2>Platform</h2><ul><li><a href="./architecture.html">Architecture</a></li><li><a href="./deploy.html">Deploy</a></li></ul></nav>
-        <nav aria-label="Start"><h2>Start</h2><ul><li><a href="./deploy.html#trial">Free trial</a></li><li><a href="./deploy.html#commands">Local setup</a></li></ul></nav>
+      <div class="footer__top">
+        <div class="footer__brand-col">
+          <a class="footer__brand" href="./index.html"><span class="brand__mark" aria-hidden="true"></span>LeadPilot CRM</a>
+          <p class="footer__tagline">WhatsApp, Instagram and Telegram AI sales CRM with guardrails, Postgres RLS isolation and self-hosted or SaaS deployment.</p>
+          <span class="footer__status"><span class="pulse-dot" aria-hidden="true"></span>All services operational</span>
+        </div>
+        <nav class="footer__col" aria-label="Product">
+          <h2>Product</h2>
+          <ul>
+            <li><a href="./index.html">Overview</a></li>
+            <li><a href="./workflow.html">Message workflow</a></li>
+            <li><a href="./workflow.html#auto-title">Follow-up flows</a></li>
+          </ul>
+        </nav>
+        <nav class="footer__col" aria-label="Architecture">
+          <h2>Architecture</h2>
+          <ul>
+            <li><a href="./architecture.html">Docker stack</a></li>
+            <li><a href="./architecture.html#models-title">VPS vs SaaS</a></li>
+            <li><a href="./architecture.html#svc-title">Postgres RLS</a></li>
+          </ul>
+        </nav>
+        <nav class="footer__col" aria-label="Deploy">
+          <h2>Deploy</h2>
+          <ul>
+            <li><a href="./deploy.html#trial">Hosted trial</a></li>
+            <li><a href="./deploy.html#commands">Local setup</a></li>
+            <li><a href="./deploy.html#checks-title">Test suite</a></li>
+          </ul>
+        </nav>
+        <nav class="footer__col" aria-label="Resources">
+          <h2>Resources</h2>
+          <ul>
+            <li><a href="https://github.com/PradeepSomannavar/leadpilot-crm" target="_blank" rel="noopener noreferrer">GitHub repo</a></li>
+            <li><a href="./deploy.html#first-title">First hour guide</a></li>
+          </ul>
+        </nav>
       </div>
-      <p class="footer__legal">LeadPilot CRM. Built on Next.js, Supabase and WAHA. LGPD ready.</p>
+      <div class="footer__bottom">
+        <span>LeadPilot CRM. Built for self-hosted teams and SaaS resellers.</span>
+        <div class="footer__stack">
+          <span class="footer__pill">Next.js</span>
+          <span class="footer__pill">Supabase RLS</span>
+          <span class="footer__pill">WAHA</span>
+          <span class="footer__pill">LGPD Ready</span>
+        </div>
+      </div>
+      <div class="footer__watermark" aria-hidden="true">LeadPilot</div>
     </div>
   </footer>
   <script src="./app.js" defer></script>

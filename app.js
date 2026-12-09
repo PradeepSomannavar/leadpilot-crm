@@ -15,6 +15,185 @@ if (bar) {
   bar.addEventListener('focusin', () => bar.classList.remove('is-hidden'));
 }
 
+// Scroll-triggered staggered reveals
+const revealEls = document.querySelectorAll('[data-reveal]');
+if (revealEls.length && 'IntersectionObserver' in window) {
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (e.isIntersecting) {
+        e.target.classList.add('is-in');
+        io.unobserve(e.target);
+      }
+    });
+  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
+  revealEls.forEach((el) => io.observe(el));
+} else {
+  revealEls.forEach((el) => el.classList.add('is-in'));
+}
+
+// Cursor-tracked spotlight sheen on interactive surfaces
+document.querySelectorAll('[data-sheen]').forEach((el) => {
+  el.addEventListener('pointermove', (e) => {
+    const r = el.getBoundingClientRect();
+    el.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+    el.style.setProperty('--my', (e.clientY - r.top) + 'px');
+  }, { passive: true });
+});
+
+// Interactive Hero Inbox Console
+const threads = {
+  clinic: {
+    name: 'Example Clinic',
+    status: 'AI answering',
+    dotClass: 'pulse-dot',
+    inbound: 'Do you have an appointment tomorrow at 10:00?',
+    time: '10:02',
+    tools: [['check_calendar', '10:00 free'], ['book_slot', 'Saved'], ['Guardrails', 'Passed']],
+    replyType: 'out',
+    reply: 'Yes. Tomorrow at 10:00 is booked for you.',
+    replyMeta: '10:02, sent by Sales agent',
+    stage: 'Qualified',
+    meter: '55%',
+    pipeline: 'Appointments',
+    next: 'Reminder'
+  },
+  dental: {
+    name: 'Example Dental',
+    status: 'AI answering',
+    dotClass: 'pulse-dot',
+    inbound: 'What does whitening include and what is the price?',
+    time: '09:48',
+    tools: [['search_knowledge', '2 excerpts'], ['price_guard', 'Catalog match'], ['Guardrails', 'Passed']],
+    replyType: 'out',
+    reply: 'Whitening includes consultation and two in-office sessions from our published catalog.',
+    replyMeta: '09:48, sent by Support agent',
+    stage: 'Proposal',
+    meter: '75%',
+    pipeline: 'Treatments',
+    next: 'Send quote'
+  },
+  studio: {
+    name: 'Example Studio',
+    status: 'Human active',
+    dotClass: 'pulse-dot pulse-dot--warn',
+    inbound: 'Can I talk to a person about a custom contract?',
+    time: '09:31',
+    tools: [['handoff_rule', 'Keyword matched'], ['ai_state', 'Silenced'], ['team_queue', 'Assigned to Ana']],
+    replyType: 'note',
+    reply: 'AI silenced for this thread. Ana joined the conversation from the shared inbox.',
+    replyMeta: '09:31, human takeover',
+    stage: 'Proposal',
+    meter: '75%',
+    pipeline: 'Enterprise',
+    next: 'Ana replying'
+  },
+  gym: {
+    name: 'Example Gym',
+    status: 'Opted out',
+    dotClass: 'pulse-dot pulse-dot--warn',
+    inbound: 'stop',
+    time: 'Yesterday',
+    tools: [['opt_out_detect', 'Matched “stop”'], ['consent_flag', 'Revoked'], ['Guardrails', 'Send blocked']],
+    replyType: 'note',
+    reply: 'Outbound AI messages and follow-up flows permanently blocked for this contact.',
+    replyMeta: 'Audit log updated',
+    stage: 'Closed',
+    meter: '100%',
+    pipeline: 'Retention',
+    next: 'No contact'
+  }
+};
+
+const inboxBtns = Array.from(document.querySelectorAll('[data-thread]'));
+const threadTitle = document.getElementById('thread-title');
+const threadStatusText = document.getElementById('thread-status-text');
+const threadStatusDot = document.getElementById('thread-status-dot');
+const threadBody = document.getElementById('thread-body');
+const dealStage = document.getElementById('deal-stage');
+const dealMeter = document.getElementById('deal-meter');
+const dealPipeline = document.getElementById('deal-pipeline');
+const dealNext = document.getElementById('deal-next');
+
+const renderThread = (key) => {
+  const t = threads[key];
+  if (!t || !threadBody) return;
+  inboxBtns.forEach((b) => b.setAttribute('aria-selected', String(b.dataset.thread === key)));
+  threadTitle.textContent = t.name;
+  threadStatusText.textContent = t.status;
+  if (threadStatusDot) threadStatusDot.className = t.dotClass;
+
+  const inMsg = document.createElement('p');
+  inMsg.className = 'msg msg--in';
+  inMsg.append(t.inbound);
+  const inMeta = document.createElement('span');
+  inMeta.className = 'msg__meta';
+  inMeta.textContent = t.time;
+  inMsg.append(inMeta);
+
+  const dl = document.createElement('dl');
+  dl.className = 'tools';
+  t.tools.forEach(([k, v]) => {
+    const row = document.createElement('div');
+    const dt = document.createElement('dt');
+    dt.textContent = k;
+    const dd = document.createElement('dd');
+    dd.textContent = v;
+    row.append(dt, dd);
+    dl.append(row);
+  });
+
+  const outMsg = document.createElement('p');
+  outMsg.className = t.replyType === 'out' ? 'msg msg--out' : 'msg msg--note';
+  outMsg.append(t.reply);
+  const outMeta = document.createElement('span');
+  outMeta.className = 'msg__meta';
+  outMeta.textContent = t.replyMeta;
+  outMsg.append(outMeta);
+
+  threadBody.replaceChildren(inMsg, dl, outMsg);
+  dealStage.textContent = t.stage;
+  dealMeter.style.width = t.meter;
+  dealPipeline.textContent = t.pipeline;
+  dealNext.textContent = t.next;
+};
+
+inboxBtns.forEach((btn) => {
+  btn.addEventListener('click', () => renderThread(btn.dataset.thread));
+});
+
+// Interactive Kanban "Simulate AI qualify" button in Bento
+const simBtn = document.getElementById('sim-qualify');
+const colNew = document.getElementById('col-new');
+const colQual = document.getElementById('col-qualified');
+const countNew = document.getElementById('count-new');
+const countQual = document.getElementById('count-qualified');
+const bakeryCard = document.getElementById('card-bakery');
+
+if (simBtn && colNew && colQual && bakeryCard) {
+  let moved = false;
+  simBtn.addEventListener('click', () => {
+    moved = !moved;
+    bakeryCard.classList.remove('card--moved');
+    void bakeryCard.offsetWidth;
+    if (moved) {
+      bakeryCard.classList.add('card--ai', 'card--moved');
+      bakeryCard.querySelector('small').textContent = 'Qualified by AI';
+      colQual.append(bakeryCard);
+      countNew.textContent = '2';
+      countQual.textContent = '3';
+      simBtn.textContent = 'Reset board';
+    } else {
+      bakeryCard.classList.remove('card--ai');
+      bakeryCard.classList.add('card--moved');
+      bakeryCard.querySelector('small').textContent = 'Instagram';
+      colNew.append(bakeryCard);
+      countNew.textContent = '3';
+      countQual.textContent = '2';
+      simBtn.textContent = 'Simulate AI qualify';
+    }
+  });
+}
+
 // Tablists
 document.querySelectorAll('[role="tablist"]').forEach((list) => {
   const tabs = Array.from(list.querySelectorAll('[role="tab"]'));

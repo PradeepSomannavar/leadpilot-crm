@@ -15,7 +15,7 @@
   <div class="banner"><div class="container"><a href="./deploy.html#commands">Run locally in four commands.</a></div></div>
   <header class="bar" data-bar>
     <div class="container">
-      <a class="brand" href="./index.html" aria-label="LeadPilot CRM home">LeadPilot</a>
+      <a class="brand" href="./index.html" aria-label="LeadPilot CRM home"><span class="brand__mark" aria-hidden="true"></span>LeadPilot</a>
       <nav class="nav-links" aria-label="Primary">
         <a href="./index.html">Product</a>
         <a href="./workflow.html">Workflow</a>
@@ -36,11 +36,11 @@
 
     <section class="section" aria-labelledby="svc-title">
       <div class="container">
-        <div class="section-head">
+        <div class="section-head" data-reveal>
           <h2 id="svc-title">What runs on the server</h2>
           <p class="lead">Each service has one job, so a failure stays small.</p>
         </div>
-        <table class="table">
+        <table class="table" data-reveal style="--d: 1">
           <thead><tr><th scope="col">Service</th><th scope="col">What it does</th><th scope="col">If it stops</th></tr></thead>
           <tbody>
             <tr><th scope="row">app</th><td data-label="What it does">Screens, REST API, webhooks</td><td data-label="If it stops">Nothing works</td></tr>
@@ -55,7 +55,7 @@
 
     <section class="section section--band" aria-labelledby="models-title">
       <div class="container">
-        <div class="section-head">
+        <div class="section-head" data-reveal>
           <h2 id="models-title">Two ways to sell it</h2>
           <div class="seg" role="tablist" aria-label="Hosting model">
             <button class="seg__btn" type="button" role="tab" aria-selected="true" aria-controls="m-vps" id="t-vps">One server per client</button>
@@ -63,7 +63,7 @@
           </div>
         </div>
         <div class="bento">
-          <div class="tile tile--6 tile--raised" id="m-vps" role="tabpanel" aria-labelledby="t-vps">
+          <div class="tile tile--6 tile--raised" data-sheen data-reveal id="m-vps" role="tabpanel" aria-labelledby="t-vps">
             <ul class="checks">
               <li><span>Data</span><b>Own server and database</b></li>
               <li><span>Install</span><b>install.sh</b></li>
@@ -72,7 +72,7 @@
             </ul>
             <div><h3>Private by default</h3><p>Simple to explain, simple to bill. Each client keeps their data.</p></div>
           </div>
-          <div class="tile tile--6 tile--raised" id="m-saas" role="tabpanel" aria-labelledby="t-saas" hidden>
+          <div class="tile tile--6 tile--raised" data-sheen data-reveal id="m-saas" role="tabpanel" aria-labelledby="t-saas" hidden>
             <ul class="checks">
               <li><span>Data</span><b>Row Level Security</b></li>
               <li><span>Billing</span><b>Stripe or Asaas</b></li>
@@ -81,7 +81,7 @@
             </ul>
             <div><h3>Many companies, one install</h3><p>Plans, trials, self sign-up and suspension are already built.</p></div>
           </div>
-          <div class="tile tile--6">
+          <div class="tile tile--6" data-sheen data-reveal style="--d: 1">
             <div class="figures" style="grid-template-columns: repeat(2, minmax(0, 1fr));">
               <div><span class="fig">~160</span><p>Postgres tables, one baseline file</p></div>
               <div><span class="fig">4<small> roles</small></span><p>Inside every company</p></div>
@@ -93,7 +93,7 @@
     </section>
 
     <section class="section" aria-labelledby="close-title">
-      <div class="container close">
+      <div class="container close" data-reveal>
         <h2 id="close-title">Ready to put it on a server?</h2>
         <div class="close__actions">
           <a class="btn btn--primary" href="./deploy.html#trial">Start free trial</a>
@@ -105,13 +105,54 @@
 
   <footer class="footer">
     <div class="container">
-      <div class="footer__grid">
-        <div><p class="footer__brand">LeadPilot</p><p class="muted">Sales CRM with AI agents on WhatsApp.</p></div>
-        <nav aria-label="Product"><h2>Product</h2><ul><li><a href="./index.html">Overview</a></li><li><a href="./workflow.html">Workflow</a></li></ul></nav>
-        <nav aria-label="Platform"><h2>Platform</h2><ul><li><a href="./architecture.html">Architecture</a></li><li><a href="./deploy.html">Deploy</a></li></ul></nav>
-        <nav aria-label="Start"><h2>Start</h2><ul><li><a href="./deploy.html#trial">Free trial</a></li><li><a href="./deploy.html#commands">Local setup</a></li></ul></nav>
+      <div class="footer__top">
+        <div class="footer__brand-col">
+          <a class="footer__brand" href="./index.html"><span class="brand__mark" aria-hidden="true"></span>LeadPilot CRM</a>
+          <p class="footer__tagline">WhatsApp, Instagram and Telegram AI sales CRM with guardrails, Postgres RLS isolation and self-hosted or SaaS deployment.</p>
+          <span class="footer__status"><span class="pulse-dot" aria-hidden="true"></span>All services operational</span>
+        </div>
+        <nav class="footer__col" aria-label="Product">
+          <h2>Product</h2>
+          <ul>
+            <li><a href="./index.html">Overview</a></li>
+            <li><a href="./workflow.html">Message workflow</a></li>
+            <li><a href="./workflow.html#auto-title">Follow-up flows</a></li>
+          </ul>
+        </nav>
+        <nav class="footer__col" aria-label="Architecture">
+          <h2>Architecture</h2>
+          <ul>
+            <li><a href="./architecture.html">Docker stack</a></li>
+            <li><a href="./architecture.html#models-title">VPS vs SaaS</a></li>
+            <li><a href="./architecture.html#svc-title">Postgres RLS</a></li>
+          </ul>
+        </nav>
+        <nav class="footer__col" aria-label="Deploy">
+          <h2>Deploy</h2>
+          <ul>
+            <li><a href="./deploy.html#trial">Hosted trial</a></li>
+            <li><a href="./deploy.html#commands">Local setup</a></li>
+            <li><a href="./deploy.html#checks-title">Test suite</a></li>
+          </ul>
+        </nav>
+        <nav class="footer__col" aria-label="Resources">
+          <h2>Resources</h2>
+          <ul>
+            <li><a href="https://github.com/PradeepSomannavar/leadpilot-crm" target="_blank" rel="noopener noreferrer">GitHub repo</a></li>
+            <li><a href="./deploy.html#first-title">First hour guide</a></li>
+          </ul>
+        </nav>
       </div>
-      <p class="footer__legal">LeadPilot CRM. Built on Next.js, Supabase and WAHA. LGPD ready.</p>
+      <div class="footer__bottom">
+        <span>LeadPilot CRM. Built for self-hosted teams and SaaS resellers.</span>
+        <div class="footer__stack">
+          <span class="footer__pill">Next.js</span>
+          <span class="footer__pill">Supabase RLS</span>
+          <span class="footer__pill">WAHA</span>
+          <span class="footer__pill">LGPD Ready</span>
+        </div>
+      </div>
+      <div class="footer__watermark" aria-hidden="true">LeadPilot</div>
     </div>
   </footer>
   <script src="./app.js" defer></script>

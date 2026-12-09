@@ -15,7 +15,7 @@
   <div class="banner"><div class="container"><a href="./workflow.html">Follow one WhatsApp message.</a></div></div>
   <header class="bar" data-bar>
     <div class="container">
-      <a class="brand" href="./index.html" aria-label="LeadPilot CRM home">LeadPilot</a>
+      <a class="brand" href="./index.html" aria-label="LeadPilot CRM home"><span class="brand__mark" aria-hidden="true"></span>LeadPilot</a>
       <nav class="nav-links" aria-label="Primary">
         <a href="./index.html">Product</a>
         <a href="./workflow.html">Workflow</a>
@@ -36,20 +36,20 @@
 
     <section class="section" id="trial" aria-labelledby="trial-title">
       <div class="container form-split">
-        <div class="panel">
+        <div class="panel" data-sheen data-reveal>
           <h2 id="trial-title">Hosted workspace</h2>
           <p class="muted">Scan a QR code to connect WhatsApp, then publish your first agent.</p>
           <form class="signup" data-endpoint="" novalidate>
             <label class="field-label" for="workspace-email">Work email</label>
             <div class="signup__row">
-              <input id="workspace-email" name="email" type="email" autocomplete="email" required>
+              <input id="workspace-email" name="email" type="email" autocomplete="email" placeholder="team@example.com" required>
               <button class="btn btn--primary" type="submit">Start free trial</button>
             </div>
             <p class="signup__help" id="workspace-help" aria-live="polite"></p>
           </form>
         </div>
 
-        <div class="code-panel" id="commands">
+        <div class="code-panel" id="commands" data-sheen data-reveal style="--d: 1">
           <div class="code-panel__bar">
             <div class="seg" role="tablist" aria-label="Where to run it">
               <button class="seg__btn" type="button" role="tab" aria-selected="true" aria-controls="c-local" id="ct-local">Laptop</button>
@@ -70,11 +70,11 @@ docker compose -f docker-compose.prod.yml ps</code></pre>
 
     <section class="section section--band" aria-labelledby="first-title">
       <div class="container">
-        <div class="section-head">
+        <div class="section-head" data-reveal>
           <h2 id="first-title">Your first hour</h2>
           <p class="lead">From an empty server to an agent answering your phone.</p>
         </div>
-        <div class="rows">
+        <div class="rows" data-reveal style="--d: 1">
           <div class="row"><h3>1. Load the schema</h3><p>Apply supabase/baseline.sql once, then create the first admin with bootstrap-owner.</p></div>
           <div class="row"><h3>2. Connect WhatsApp</h3><p>Scan the QR code. Each number gets its own session.</p></div>
           <div class="row"><h3>3. Create an agent</h3><p>Write the persona, pick a model, choose its tools, press Test.</p></div>
@@ -85,11 +85,11 @@ docker compose -f docker-compose.prod.yml ps</code></pre>
 
     <section class="section" aria-labelledby="checks-title">
       <div class="container">
-        <div class="section-head">
+        <div class="section-head" data-reveal>
           <h2 id="checks-title">Checks before you ship</h2>
           <p class="lead">Run these after any change.</p>
         </div>
-        <table class="table">
+        <table class="table" data-reveal style="--d: 1">
           <thead><tr><th scope="col">Command</th><th scope="col">What it checks</th></tr></thead>
           <tbody>
             <tr><th scope="row">pnpm typecheck</th><td data-label="What it checks">TypeScript across the app and workers</td></tr>
@@ -105,13 +105,54 @@ docker compose -f docker-compose.prod.yml ps</code></pre>
 
   <footer class="footer">
     <div class="container">
-      <div class="footer__grid">
-        <div><p class="footer__brand">LeadPilot</p><p class="muted">Sales CRM with AI agents on WhatsApp.</p></div>
-        <nav aria-label="Product"><h2>Product</h2><ul><li><a href="./index.html">Overview</a></li><li><a href="./workflow.html">Workflow</a></li></ul></nav>
-        <nav aria-label="Platform"><h2>Platform</h2><ul><li><a href="./architecture.html">Architecture</a></li><li><a href="./deploy.html">Deploy</a></li></ul></nav>
-        <nav aria-label="Start"><h2>Start</h2><ul><li><a href="./deploy.html#trial">Free trial</a></li><li><a href="./deploy.html#commands">Local setup</a></li></ul></nav>
+      <div class="footer__top">
+        <div class="footer__brand-col">
+          <a class="footer__brand" href="./index.html"><span class="brand__mark" aria-hidden="true"></span>LeadPilot CRM</a>
+          <p class="footer__tagline">WhatsApp, Instagram and Telegram AI sales CRM with guardrails, Postgres RLS isolation and self-hosted or SaaS deployment.</p>
+          <span class="footer__status"><span class="pulse-dot" aria-hidden="true"></span>All services operational</span>
+        </div>
+        <nav class="footer__col" aria-label="Product">
+          <h2>Product</h2>
+          <ul>
+            <li><a href="./index.html">Overview</a></li>
+            <li><a href="./workflow.html">Message workflow</a></li>
+            <li><a href="./workflow.html#auto-title">Follow-up flows</a></li>
+          </ul>
+        </nav>
+        <nav class="footer__col" aria-label="Architecture">
+          <h2>Architecture</h2>
+          <ul>
+            <li><a href="./architecture.html">Docker stack</a></li>
+            <li><a href="./architecture.html#models-title">VPS vs SaaS</a></li>
+            <li><a href="./architecture.html#svc-title">Postgres RLS</a></li>
+          </ul>
+        </nav>
+        <nav class="footer__col" aria-label="Deploy">
+          <h2>Deploy</h2>
+          <ul>
+            <li><a href="./deploy.html#trial">Hosted trial</a></li>
+            <li><a href="./deploy.html#commands">Local setup</a></li>
+            <li><a href="./deploy.html#checks-title">Test suite</a></li>
+          </ul>
+        </nav>
+        <nav class="footer__col" aria-label="Resources">
+          <h2>Resources</h2>
+          <ul>
+            <li><a href="https://github.com/PradeepSomannavar/leadpilot-crm" target="_blank" rel="noopener noreferrer">GitHub repo</a></li>
+            <li><a href="./deploy.html#first-title">First hour guide</a></li>
+          </ul>
+        </nav>
       </div>
-      <p class="footer__legal">LeadPilot CRM. Built on Next.js, Supabase and WAHA. LGPD ready.</p>
+      <div class="footer__bottom">
+        <span>LeadPilot CRM. Built for self-hosted teams and SaaS resellers.</span>
+        <div class="footer__stack">
+          <span class="footer__pill">Next.js</span>
+          <span class="footer__pill">Supabase RLS</span>
+          <span class="footer__pill">WAHA</span>
+          <span class="footer__pill">LGPD Ready</span>
+        </div>
+      </div>
+      <div class="footer__watermark" aria-hidden="true">LeadPilot</div>
     </div>
   </footer>
   <script src="./app.js" defer></script>
